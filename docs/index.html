@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zero-Label Abstract Screening</title>
-<meta name="description" content="Zero-label LLM screening vs supervised SVMs on 15 drug-class systematic reviews: a held-out test, stopping rules, reasoning mode, and label errors in the benchmark.">
+<meta name="description" content="Can large language models screen abstracts without training labels? A held-out evaluation on 15 drug-class systematic reviews, with stopping rules, reasoning mode and label errors.">
 <!-- Open Graph (LinkedIn previews): set absolute URLs before publishing -->
-<meta property="og:title" content="Zero-label LLM screening for systematic reviews: a held-out evaluation on 15 drug-class reviews">
-<meta property="og:description" content="How much screening work can LLMs save without training labels, and what limits the savings in practice.">
+<meta property="og:title" content="Can LLMs screen abstracts without training labels? A held-out evaluation on 15 systematic reviews">
+<meta property="og:description" content="How much screening work LLMs save without labels, and what limits the savings in practice.">
 <meta property="og:image" content="figures/learning_curve.png">
 <meta property="og:type" content="article">
 <style>
@@ -17,16 +17,18 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Georgia,"Iowan Old Style","Times New Roman",serif}
 main{max-width:700px;margin:0 auto;padding:40px 16px 80px}
-h1,h2,h3,.meta,table,figcaption,.box,summary,pre,.draft{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+h1,h2,h3,.meta,table,figcaption,.box,summary,pre,.draft,sup{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
 h1{font-size:1.8rem;line-height:1.25;margin:0 0 .4em}
 h2{font-size:1.25rem;margin:2.2em 0 .5em;padding-bottom:.25em;border-bottom:1px solid var(--rule)}
 h3{font-size:1rem;margin:1.6em 0 .3em}
 .meta{color:var(--ink-2);font-size:.88rem;margin-bottom:1.8em}
 a{color:var(--accent)}
+sup{font-size:.7em}
+sup a{text-decoration:none}
 p,li{margin:.55em 0}
 .box{background:var(--panel);border-left:4px solid var(--accent);padding:14px 18px;border-radius:6px;font-size:.93rem;line-height:1.55;margin:1.4em 0}
 .box ul{margin:.3em 0;padding-left:1.2em}
-.box strong:first-child{display:block;margin-bottom:.3em}
+.box > strong:first-child{display:block;margin-bottom:.3em}
 figure{margin:1.6em 0}
 figure img{width:100%;height:auto;border:1px solid var(--rule);border-radius:6px;background:#fcfcfb}
 figcaption{color:var(--ink-2);font-size:.84rem;margin-top:.5em;line-height:1.45}
@@ -37,44 +39,65 @@ th,td{text-align:left;padding:6px 9px;border-bottom:1px solid var(--rule);vertic
 th{color:var(--ink-2);font-weight:600}
 .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 tr.ref td{color:var(--ink-2)}
+tr.grp td{font-weight:600;color:var(--ink-2);background:var(--panel);font-size:.8rem}
 pre{background:var(--panel);padding:12px;border-radius:6px;font-size:.78rem;line-height:1.5;white-space:pre-wrap}
 details{margin:1em 0;border:1px solid var(--rule);border-radius:6px;padding:10px 14px}
 summary{cursor:pointer;font-weight:600;font-size:.92rem}
 .draft{background:#fff4d6;color:#5a4300;padding:8px 12px;border-radius:6px;font-size:.84rem;font-weight:600;margin-bottom:1.5em}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .draft{background:#3b3216;color:#f3dc9a}}
-ol.refs{font-size:.88rem;padding-left:1.3em}
+ol.refs{font-size:.86rem;padding-left:1.4em;line-height:1.5}
+ol.refs li{margin:.4em 0}
 </style>
 </head>
 <body>
 <main>
 
-<div class="draft">DRAFT v0.2. Placeholders in [brackets]. Section 3.6 awaits the label audit.</div>
+<div class="draft">DRAFT v0.3. Placeholders in [brackets]. Section 3.6 awaits the label audit.</div>
 
-<h1>Zero-label LLM screening for systematic reviews: a held-out evaluation on 15 drug-class reviews</h1>
-<div class="meta">[Author] · [Date] · ~8 min read · Code, analysis plan and results: <a href="[repo URL]">GitHub</a></div>
+<h1>Can large language models screen abstracts without training labels? A held-out evaluation on 15 systematic reviews</h1>
+<div class="meta">[Author] · [Date] · ~10 min read · Code, analysis plan and results: <a href="https://github.com/Wei1024/ai-abstract-screening">GitHub</a></div>
 
 <div class="box">
 <strong>Key findings</strong>
 <ul>
-<li>Given only the eligibility criteria, the best LLMs ranked abstracts as well as a linear SVM trained on ~400 human decisions, at ~$0.05 per 1,000 abstracts.</li>
-<li>A claim fixed before testing (non-inferiority to an SVM trained on 200 labels) held for abstract-stage decisions but not for final inclusion decisions.</li>
-<li>Used as include/exclude classifiers, models recalled only 48–79% of included studies.</li>
-<li>In a simulated workflow, the only statistically grounded stopping rule reached 95% recall in 14/15 reviews but saved 16% of screening, against 37% at the (unknowable) ideal stopping point.</li>
-<li>Enabling reasoning did not improve ranking and lowered recall.</li>
-<li>Several "included" records in the benchmark appear to be citation-matching errors; a blinded audit is under way.</li>
+<li>Given only the eligibility criteria, the best LLMs ranked abstracts as well as a classic machine-learning model trained on about 400 human screening decisions. They cost about US$0.05 per 1,000 abstracts.</li>
+<li>I fixed one claim before testing and evaluated it once on 11 unseen reviews. It held for abstract-stage decisions but not for final inclusion decisions.</li>
+<li>When models made include/exclude decisions on their own, they found only 48–79% of the studies the reviewers included.</li>
+<li>In a simulated screening workflow, the only statistically grounded stopping rule reached 95% recall in 14 of 15 reviews, but saved 16% of the screening work. Stopping at the ideal point, which is unknown in practice, would have saved 37%.</li>
+<li>Turning on "reasoning" did not improve ranking and made models miss more studies.</li>
+<li>Several studies labelled as included in this widely used benchmark appear to be the wrong papers. A blinded audit is under way.</li>
 </ul>
 </div>
 
 <h2>1. Background</h2>
-<p>Title/abstract screening is among the most labour-intensive steps of a systematic review. Supervised tools (e.g. active learning) reduce workload but need human decisions to learn from. Large language models (LLMs) can, in principle, screen from the protocol's eligibility criteria alone ("zero-label"). This post asks how much such ranking is worth relative to a supervised model, and how much of that value survives in a realistic workflow.</p>
+<p>Title/abstract screening is one of the most time-consuming steps in a systematic review. Reviewers often read thousands of records, usually in duplicate. Machine-learning tools such as active learning<sup><a href="#r3">3</a></sup> can reduce this work, but they first need human decisions to learn from.</p>
+<p>Large language models (LLMs) offer another route. They can read the protocol's eligibility criteria and score each abstract with no training examples at all, an approach called <em>zero-label</em> (or zero-shot) screening. Two practical questions follow: how much is this worth compared with a model trained on human decisions, and how much of the benefit remains in a realistic workflow? Guidance from NICE and from Cochrane, Campbell, JBI and CEE now expects AI used in evidence synthesis to be validated and overseen by humans,<sup><a href="#r10">10</a>,<a href="#r11">11</a></sup> which makes transparent evaluations like this one useful.</p>
 
 <h2>2. Methods</h2>
-<p><strong>Data.</strong> 15 drug-class reviews from the Oregon Evidence-based Practice Center (Cohen et al., 2006): 18,733 PubMed records with abstract-stage and final (full-text) inclusion decisions. Eligibility criteria were taken from the published Drug Effectiveness Review Project reports.</p>
-<p><strong>Comparators.</strong> (a) A linear SVM on Qwen3-8B text embeddings, trained on 50–400 labelled records or all available ones; (b) nine zero-label methods: four chat LLMs scoring each abstract 0–10 against a rubric, four models that return a probability of eligibility, and BM25 keyword ranking.</p>
-<p><strong>Outcome.</strong> Work saved over sampling at 95% recall (WSS@95): the share of records that need not be screened when records are read in the method's order and 95% of includes have been found, minus 0.05. Random ordering scores ≈ 0.</p>
-<p><strong>Design.</strong> Each review was split 70/30 ten times; all methods were scored on the same test records. Methods were developed on 4 reviews. A single claim was then fixed, with its decision rule, and evaluated once on the remaining 11. Uncertainty: paired bootstrap over review × split (95% CI). Later analyses (workflow simulation, stopping rules, reasoning, label audit) are exploratory.</p>
+<h3>Data</h3>
+<p>I used a public benchmark of 15 drug-class systematic reviews from the Oregon Evidence-based Practice Center.<sup><a href="#r1">1</a></sup> It contains 18,733 PubMed records, each labelled with the reviewers' abstract-stage decision and their final (full-text) decision. I wrote the eligibility criteria for each review from the published Drug Effectiveness Review Project reports.</p>
+
+<h3>Approaches compared</h3>
+<p><strong>Supervised baseline.</strong> A linear support vector machine (SVM) learns from screening decisions that humans have already made. I trained it on 50, 100, 200 or 400 labelled records, or on all available ones. This is similar to what active-learning tools do internally.</p>
+<p><strong>Zero-label methods</strong> see the criteria but no human decisions. They fall into three groups:</p>
+<ul>
+<li><strong>Chat models</strong> are general-purpose LLMs that answer in text, like ChatGPT. To get a ranking, I asked each model to rate every abstract from 0 to 10 using a fixed rubric (prompt below). Ratings on a 0–10 scale produce many ties, which limits how finely records can be ordered.</li>
+<li><strong>Decision models</strong> are built to answer a yes/no question with a probability instead of text. Asked "does this record meet the criteria?", they return a number such as 0.83. This gives a fine-grained ranking with almost no ties.</li>
+<li><strong>Keyword ranking (BM25)</strong>, a standard search-engine method, serves as a simple baseline that involves no AI.</li>
+</ul>
+<p><strong>Why test so many models?</strong> Results from a single model could reflect that model's quirks rather than the approach. I therefore covered a range of sizes, prices and access types, from a small open-weight model (Llama 3.1 8B) to commercial models, and both chat and decision models. This also shows whether a team needs the most expensive model, and whether the "best" model stays best on new reviews.</p>
+
+<div class="table-wrap"><table>
+<caption>Table 1. Zero-label methods tested.</caption>
+<tr><th>Method</th><th>Type</th><th>Notes</th></tr>
+<tr><td>Clef Flash, Jev 1.14, MS-Decision 1.1, Liquid d1.2</td><td>Decision models</td><td>Commercial APIs; return a probability</td></tr>
+<tr><td>GPT-5.6 Luna, Inkling 2 Mini</td><td>Chat models</td><td>Commercial APIs</td></tr>
+<tr><td>Qwen3.8-27B, Llama 3.1 8B</td><td>Chat models</td><td>Open-weight; can be run locally</td></tr>
+<tr><td>BM25</td><td>Keyword ranking</td><td>No AI; free</td></tr>
+</table></div>
+
 <details>
-<summary>Prompt used for chat models (abridged)</summary>
+<summary>The prompt given to chat models (abridged)</summary>
 <pre>This is the title/abstract stage: include an article if it plausibly meets the
 criteria; exclude only if the title or abstract shows it does not.
 1. Topic: is it about this review's condition and drug class?
@@ -82,93 +105,127 @@ criteria; exclude only if the title or abstract shows it does not.
 3. Design, publication type, comparator, setting, duration, outcomes: checked
    at full text; never a reason to exclude here, unless clearly not research.
 Score 0-10: 0-1 strongly exclude · 2-3 likely exclude · 4-6 can't judge
-7-8 likely include · 9-10 strongly include.  (Score >= 4 counts as include.)
+7-8 likely include · 9-10 strongly include.  (A score of 4 or more counts as include.)
 Reply in JSON: {"label", "score", "reason"}</pre>
 </details>
+
+<h3>Outcome</h3>
+<p>The main measure is <em>work saved over sampling at 95% recall</em> (WSS@95). Imagine screening records in the order a method suggests. WSS@95 is the share of records you would not need to read by the time 95% of the relevant studies have been found, minus 0.05. A random order scores about 0, and a score of 0.30 means about 30% of records could be skipped.</p>
+
+<h3>Design</h3>
+<p>Each review was split 70/30 ten times, and every method was scored on the same test records. I developed the methods on 4 reviews. Before running anything on the other 11, I wrote down one claim and the rule for deciding whether it held, then evaluated it once. Uncertainty is shown as 95% confidence intervals from a paired bootstrap. All later analyses (workflow simulation, stopping rules, reasoning mode and the label audit) are exploratory.</p>
 
 <h2>3. Results</h2>
 
 <h3>3.1 Ranking without labels</h3>
 <figure>
-<img src="figures/learning_curve.png" alt="Line chart: SVM work saved rises with the number of training labels; the best zero-label models match the SVM at about 400 labels on abstract-stage decisions.">
-<figcaption>Figure 1. WSS@95 on the 11 held-out reviews. Black line: SVM by training-set size. Horizontal lines: zero-label methods.</figcaption>
+<img src="figures/learning_curve.png" alt="Line chart: the SVM's work saved rises with the number of training labels; the best zero-label models match the SVM trained on about 400 labels for abstract-stage decisions.">
+<figcaption>Figure 1. Work saved at 95% recall on the 11 held-out reviews. The black line shows the SVM as it receives more human decisions; horizontal lines show methods that use none.</figcaption>
 </figure>
 <div class="table-wrap"><table>
-<caption>Table 1. WSS@95, 11 held-out reviews × 10 splits, and API cost.</caption>
-<tr><th>Method</th><th class="n">Abstract stage</th><th class="n">Final decision</th><th class="n">US$ / 1,000 abstracts</th></tr>
+<caption>Table 2. Work saved at 95% recall (WSS@95), 11 held-out reviews × 10 splits, and API cost.</caption>
+<tr><th>Method</th><th class="n">Abstract stage</th><th class="n">Final decision</th><th class="n">US$ per 1,000 abstracts</th></tr>
+<tr class="grp"><td colspan="4">Decision models</td></tr>
 <tr><td>Clef Flash</td><td class="n">0.325</td><td class="n">0.491</td><td class="n">0.05</td></tr>
 <tr><td>Jev 1.14</td><td class="n">0.313</td><td class="n">0.447</td><td class="n">0.06</td></tr>
-<tr><td>Inkling 2 Mini</td><td class="n">0.273</td><td class="n">0.443</td><td class="n">0.05</td></tr>
 <tr><td>MS-Decision 1.1</td><td class="n">0.269</td><td class="n">0.429</td><td class="n">0.05</td></tr>
+<tr><td>Liquid d1.2</td><td class="n">0.198</td><td class="n">0.393</td><td class="n">0.02</td></tr>
+<tr class="grp"><td colspan="4">Chat models</td></tr>
+<tr><td>Inkling 2 Mini</td><td class="n">0.273</td><td class="n">0.443</td><td class="n">0.05</td></tr>
 <tr><td>GPT-5.6 Luna</td><td class="n">0.256</td><td class="n">0.449</td><td class="n">0.19</td></tr>
 <tr><td>Qwen3.8-27B</td><td class="n">0.238</td><td class="n">0.469</td><td class="n">0.32</td></tr>
-<tr><td>Liquid d1.2</td><td class="n">0.198</td><td class="n">0.393</td><td class="n">0.02</td></tr>
-<tr><td>BM25</td><td class="n">0.140</td><td class="n">0.378</td><td class="n">0</td></tr>
 <tr><td>Llama 3.1 8B</td><td class="n">0.129</td><td class="n">0.387</td><td class="n">0.30</td></tr>
+<tr class="grp"><td colspan="4">Baselines</td></tr>
+<tr><td>BM25 keyword ranking</td><td class="n">0.140</td><td class="n">0.378</td><td class="n">0</td></tr>
 <tr class="ref"><td>SVM, 50 / 200 / 400 labels</td><td class="n">0.232 / 0.290 / 0.315</td><td class="n">0.418 / 0.489 / 0.506</td><td class="n">—</td></tr>
-<tr class="ref"><td>SVM, all labels (~70% of review)</td><td class="n">0.338</td><td class="n">0.533</td><td class="n">—</td></tr>
+<tr class="ref"><td>SVM, all labels (~70% of each review)</td><td class="n">0.338</td><td class="n">0.533</td><td class="n">—</td></tr>
 </table></div>
-<p>The two strongest zero-label models matched an SVM trained on ~400 decisions at the abstract stage, equivalent to 3–7 hours of single-screener time at 30–60 s per abstract. Cost was unrelated to performance. The best model on the 4 development reviews was not the best on the 11 held-out reviews; pooled over all 15 the two leaders were indistinguishable.</p>
+<p>At the abstract stage, the two strongest zero-label models performed about as well as an SVM trained on 400 decisions. At 30–60 seconds per abstract, that is 3–7 hours of one person's screening.</p>
+<ul>
+<li><strong>Price did not predict performance.</strong> The two most expensive models were among the weakest, and Llama 3.1 8B ranked below keyword search.</li>
+<li><strong>Decision models ranked better than chat models on average</strong>, but the choice of model within each group mattered as much as the group itself.</li>
+<li><strong>The best model changed between review sets.</strong> One model led on all 4 development reviews; another led on most of the 11 held-out reviews. Across all 15 reviews the two were statistically indistinguishable.</li>
+</ul>
+<p>The variation between reviews agrees with other evaluations. A benchmark of nine LLMs on 24 software-engineering reviews found larger differences between reviews than between models,<sup><a href="#r5">5</a></sup> and a comparison of supervised models with Llama 3.1 8B on six medical reviews found that performance "varies greatly between the data sets".<sup><a href="#r4">4</a></sup></p>
 
-<h3>3.2 Held-out test</h3>
+<h3>3.2 The held-out test</h3>
 <div class="table-wrap"><table>
-<caption>Table 2. Pre-specified claims for Jev 1.14 (difference in WSS@95, 95% CI).</caption>
+<caption>Table 3. Claims fixed in advance for Jev 1.14 (difference in WSS@95 vs the SVM, 95% CI).</caption>
 <tr><th>Claim</th><th>Abstract stage</th><th>Final decision</th></tr>
-<tr><td>Non-inferior to SVM@200 (lower bound > −0.03)</td><td>+0.023 [−0.008, +0.058] ✓</td><td>−0.041 [−0.091, +0.006] ✗</td></tr>
-<tr><td>Superior to SVM@50 (lower bound > 0)</td><td>+0.082 [+0.048, +0.115] ✓</td><td>+0.029 [−0.015, +0.076] ✗</td></tr>
+<tr><td>No worse than the SVM trained on 200 labels (lower bound above −0.03)</td><td>+0.023 [−0.008, +0.058] ✓</td><td>−0.041 [−0.091, +0.006] ✗</td></tr>
+<tr><td>Better than the SVM trained on 50 labels (lower bound above 0)</td><td>+0.082 [+0.048, +0.115] ✓</td><td>+0.029 [−0.015, +0.076] ✗</td></tr>
 </table></div>
-<p>The claim was not confirmed. Three factors contributed to the final-decision failure: (i) most held-out test splits contain 3–15 final includes, so 95% recall requires finding all of them and a single low-ranked include removes most of the saving; (ii) several final includes appear to be unrelated papers (section 3.6); (iii) reviewers retained studies the written criteria exclude, such as drug-interaction studies used for safety data.</p>
+<p>The claim was therefore not confirmed. Three factors explain most of the failure on final decisions:</p>
+<ol>
+<li><strong>Very few final includes.</strong> Most held-out test sets contain only 3–15 final includes, so reaching 95% recall means finding every one of them. A single relevant study ranked near the bottom removes most of the saving for that split.</li>
+<li><strong>Apparently wrong papers.</strong> Several final includes are about unrelated conditions (section 3.6).</li>
+<li><strong>Practice differs from the written criteria.</strong> Reviewers kept some studies that the criteria appear to exclude, such as drug-interaction studies used for safety data.</li>
+</ol>
 
-<h3>3.3 Classification vs ranking</h3>
-<p>At each model's own include/exclude threshold, recall of abstract-stage includes was 0.48–0.79 (e.g. Jev 1.14: recall 0.72, specificity 0.73). Accuracy is uninformative here: excluding every record scores 77–89%. Model output is therefore suitable for prioritising records, not for excluding them.</p>
+<h3>3.3 Ranking is safer than deciding</h3>
+<p>Each model also gave its own include/exclude decision. Used this way, the models found only 48–79% of the studies the reviewers included at the abstract stage; Jev 1.14, for example, had a recall of 0.72 and a specificity of 0.73. Accuracy is misleading here, because a model that excluded every record would score 77–89%. Model scores are best used to put likely relevant records first, not to exclude records automatically. This matches the software-engineering benchmark, where no LLM "managed a high recall with reasonable precision".<sup><a href="#r5">5</a></sup></p>
 
-<h3>3.4 Stopping rules (exploratory)</h3>
-<p>WSS@95 assumes screening stops exactly when 95% of includes are found, which is unknown in practice. Full screening of each review was simulated in active-learning order (SVM retrained every 25 records, with the zero-label score as an additional feature), and common stopping rules were applied.</p>
+<h3>3.4 When to stop screening (exploratory)</h3>
+<p>WSS@95 assumes that screening stops exactly when 95% of relevant studies have been found. In a real review that moment is unknown. I therefore simulated screening each review from start to finish in the order an active-learning tool would suggest. The SVM was retrained every 25 records and used the zero-label score as an extra input. I then applied common stopping rules.</p>
 <figure>
-<img src="figures/stopping_rules.png" alt="Scatter chart: work saved against the share of reviews reaching 95% recall for each stopping rule.">
-<figcaption>Figure 2. Work saved vs the share of 15 reviews reaching 95% recall, by stopping rule.</figcaption>
+<img src="figures/stopping_rules.png" alt="Scatter chart of work saved against the share of reviews reaching 95% recall for each stopping rule.">
+<figcaption>Figure 2. Work saved against the share of the 15 reviews in which 95% of relevant studies were found, for each stopping rule.</figcaption>
 </figure>
 <div class="table-wrap"><table>
-<caption>Table 3. Stopping rules, 15 reviews.</caption>
-<tr><th>Rule</th><th class="n">Work saved</th><th class="n">Reviews ≥ 95% recall</th><th class="n">Worst recall</th></tr>
-<tr class="ref"><td>Ideal stop (unknowable)</td><td class="n">37%</td><td class="n">100%</td><td class="n">0.95</td></tr>
-<tr><td>Hypergeometric test (Callaghan &amp; Müller-Hansen 2020)</td><td class="n">16%</td><td class="n">93%</td><td class="n">0.94</td></tr>
-<tr><td>200 consecutive excludes</td><td class="n">18%</td><td class="n">80%</td><td class="n">0.88</td></tr>
-<tr><td>100 consecutive excludes</td><td class="n">25%</td><td class="n">73%</td><td class="n">0.75</td></tr>
-<tr><td>50 consecutive excludes</td><td class="n">38%</td><td class="n">53%</td><td class="n">0.62</td></tr>
+<caption>Table 4. Stopping rules across 15 reviews.</caption>
+<tr><th>Rule</th><th class="n">Work saved</th><th class="n">Reviews reaching 95% recall</th><th class="n">Worst recall</th></tr>
+<tr class="ref"><td>Ideal stop (unknown in practice)</td><td class="n">37%</td><td class="n">100%</td><td class="n">0.95</td></tr>
+<tr><td>Statistical test (Callaghan &amp; Müller-Hansen)</td><td class="n">16%</td><td class="n">93%</td><td class="n">0.94</td></tr>
+<tr><td>Stop after 200 excludes in a row</td><td class="n">18%</td><td class="n">80%</td><td class="n">0.88</td></tr>
+<tr><td>Stop after 100 excludes in a row</td><td class="n">25%</td><td class="n">73%</td><td class="n">0.75</td></tr>
+<tr><td>Stop after 50 excludes in a row</td><td class="n">38%</td><td class="n">53%</td><td class="n">0.62</td></tr>
 <tr><td>Stop at 50% of records</td><td class="n">50%</td><td class="n">13%</td><td class="n">0.77</td></tr>
 </table></div>
-<p>Heuristic rules traded reliability for savings. The statistical rule was reliable but realised less than half of the ideal saving: about 190 records, or 3–6 hours of dual screening, for an average review of ~1,240 records.</p>
+<p>The simple rules that stop after a run of excludes saved more work but often stopped too early. The statistical test was reliable but captured less than half of the ideal saving: about 190 records, or 3–6 hours of duplicate screening, in an average review of about 1,240 records.</p>
+<p>These figures closely match the original evaluation of the statistical test, which reported a mean saving of 17%. In that evaluation, the "50 excludes in a row" rule saved 41% of the work but missed the 95% target in 39% of cases.<sup><a href="#r2">2</a></sup> Here it saved 38% and missed the target in 47% of reviews.</p>
 
 <h3>3.5 Reasoning mode (exploratory)</h3>
-<p>Two chat models were re-run with reasoning enabled, all else unchanged. Ranking did not improve (paired difference in abstract-stage WSS@95: GPT-5.6 Luna +0.008 [−0.004, +0.021]; Inkling 2 Mini −0.020 [−0.036, −0.005]). Both models became stricter; Inkling's include rate fell from 40% to 28%, and its abstract-stage recall from 0.75 to 0.66.</p>
-<p>Record-level inspection suggests why. Without reasoning, uncertain records stayed in the "can't judge" band, which counts as include. With reasoning, models identified an applicable exclusion criterion and committed to exclude. For example, HERS, a trial of estrogen plus progestin in women with coronary disease, was excluded under the criterion "women with major intercurrent disease". This is consistent with the written criteria, but the reviewers included the trial. Reasoning increased fidelity to the protocol text and reduced agreement with reviewer practice. Supervised models learn reviewer practice from labels; zero-label models cannot.</p>
+<p>Many newer models can "reason" step by step before answering. I re-ran two chat models with reasoning switched on and everything else unchanged. Ranking did not improve. The paired difference in abstract-stage WSS@95 was +0.008 [−0.004, +0.021] for GPT-5.6 Luna and −0.020 [−0.036, −0.005] for Inkling 2 Mini. Both models also became stricter. Inkling's include rate fell from 40% to 28%, and its recall at the abstract stage fell from 0.75 to 0.66.</p>
+<p>Reading individual records shows why. Without reasoning, a model that noticed a possible problem tended to answer "can't judge", which counts as include. With reasoning, it worked through the criteria, found an exclusion that applied, and excluded the record.</p>
+<p>The HERS trial is a clear example. It tested estrogen plus progestin in women with coronary heart disease. The criteria exclude "women with major intercurrent disease", so the reasoning model excluded it, which is correct according to the written criteria. The reviewers, however, included it, probably for its safety data. Reasoning made the models follow the protocol text more closely and agree less with what the reviewers actually did. A supervised model learns those judgement calls from the reviewers' decisions; a zero-label model cannot.</p>
+<p>A recent proof-of-concept study reached a similar conclusion. Applied verbatim, the published criteria led the model to reject every article the original authors had included, and the authors concluded that "criteria wording, rather than model capability alone, governed performance".<sup><a href="#r9">9</a></sup></p>
 
-<h3>3.6 Label quality (in progress)</h3>
-<p>The benchmark's PubMed identifiers were assigned by automated citation matching (Cohen et al., 2006); no published audit of these matches was found. Several final includes concern unrelated conditions (e.g. extreme prematurity in a urinary incontinence review; coeliac serology in a proton-pump inhibitor review). A blinded audit of all 846 final includes is under way: topic screening without access to model scores, checks against the published review reports, and human adjudication. <strong>[Result: X of 846 classified as wrong papers; effect on Table 2 as a post-hoc sensitivity analysis.]</strong></p>
+<h3>3.6 Errors in the benchmark labels (in progress)</h3>
+<p>The benchmark's PubMed identifiers were assigned by automated citation matching,<sup><a href="#r1">1</a></sup> and I found no published check of these matches. Several final includes are about unrelated conditions. Examples are a study of babies born at 23 weeks in a urinary incontinence review, and a coeliac antibody study in a review of reflux drugs. Label errors are a known problem in screening datasets: they have been reported in reconstructed review datasets,<sup><a href="#r7">7</a></sup> and a recent guideline-programme evaluation found that even blinded human consensus missed relevant records.<sup><a href="#r8">8</a></sup></p>
+<p>A blinded audit of all 846 final includes is under way. It combines a topic check that does not see any model's scores, a search of the published review reports, and human adjudication. <strong>[Result: X of 846 judged to be wrong papers; effect on Table 3 as a post-hoc sensitivity analysis.]</strong></p>
 
 <h2>4. Discussion</h2>
-<p>Zero-label LLM ranking carries value equivalent to several hundred human screening decisions, at negligible cost, and is most useful at the start of a review, before labels exist. Its advantage did not extend reliably to final inclusion decisions, where small numbers of includes, label errors and unwritten reviewer judgement dominate. In a realistic workflow, savings are bounded less by the ranking model than by the stopping rule: reported WSS figures overstate achievable savings unless a validated stopping criterion is specified.</p>
-<p><strong>Implications for practice.</strong></p>
+<p>Without any training labels, LLM ranking provided the equivalent of several hundred human screening decisions at negligible cost. It is most useful at the start of a review, before any decisions exist. The advantage did not hold reliably for final inclusion decisions, which depend heavily on a few includes per review, on label errors, and on reviewer judgement that the criteria do not spell out.</p>
+<p>In practice, the stopping rule limits savings more than the choice of model. Reported work-saved figures overstate what teams can achieve unless they specify how screening will stop. Combining approaches looks promising. In the simulation, active learning that also used the zero-label score found final includes slightly earlier than active learning alone. A recent study on the same benchmark likewise improved LLM screening by adding a supervised classifier's signal.<sup><a href="#r6">6</a></sup></p>
+<p><strong>Implications for HEOR and evidence-synthesis teams</strong></p>
 <ul>
 <li>Use model scores to prioritise records, not to exclude them.</li>
-<li>Combine zero-label ranking with active learning on the team's own decisions.</li>
-<li>Require a stated stopping rule, and the recall it achieved, when evaluating screening tools.</li>
-<li>Treat the criteria text as part of the model; undocumented inclusion practice will be missed.</li>
-<li>Validate on the intended review type; model rankings varied between review sets.</li>
+<li>Start with zero-label ranking, then switch to active learning on your own team's decisions.</li>
+<li>When assessing a screening tool, ask which stopping rule it uses and what recall that rule achieved.</li>
+<li>Treat the criteria text as part of the model: judgement calls that are not written down will be missed.</li>
+<li>Validate on your own type of review; model rankings changed between review sets.</li>
 </ul>
 
 <h2>5. Limitations</h2>
-<p>Drug-effectiveness reviews from 2003–2006 only; no economic, utility or real-world-evidence reviews. Title/abstract stage, English-language PubMed records. Model versions change rapidly. The simulation, stopping-rule and reasoning analyses were specified after the held-out test. Benchmark labels contain errors whose extent is being quantified.</p>
+<p>The benchmark covers drug-effectiveness reviews from 2003–2006 only; economic, utility and real-world-evidence reviews may behave differently. The analysis covers the title/abstract stage and English-language PubMed records. Models change quickly, so rankings of specific models will date. The simulation, stopping-rule and reasoning analyses were planned after the held-out test. Some benchmark labels are wrong, and the extent is still being measured.</p>
 
 <h2>Data and code</h2>
-<p>Analysis plan (with a dated log of deviations), code and results: <a href="[repo URL]">[repo URL]</a>. Full replication costs ~US$27 in API fees. I am interested in applying this evaluation to completed reviews of other types (economic evaluations, utilities, real-world evidence); contact: [contact].</p>
+<p>The analysis plan (with a dated log of every change), code and results are on <a href="https://github.com/Wei1024/ai-abstract-screening">GitHub</a>. Reproducing the main study costs about US$27 in API fees.</p>
+<p>I would like to run this evaluation on completed reviews of other types, such as economic evaluations, utility reviews or real-world-evidence reviews. If you have one and are interested, please get in touch: [contact].</p>
 
 <h2>References</h2>
 <ol class="refs">
-<li>Cohen AM, Hersh WR, Peterson K, Yen PY. Reducing workload in systematic review preparation using automated citation classification. <em>J Am Med Inform Assoc</em> 2006;13:206–219.</li>
-<li>Callaghan MW, Müller-Hansen F. Statistical stopping criteria for automated screening in systematic reviews. <em>Syst Rev</em> 2020;9:273.</li>
-<li>[Add: NICE position statement on AI in evidence generation; ASReview; others as needed.]</li>
+<li id="r1">Cohen AM, Hersh WR, Peterson K, Yen PY. Reducing workload in systematic review preparation using automated citation classification. <em>J Am Med Inform Assoc</em> 2006;13:206–219.</li>
+<li id="r2">Callaghan MW, Müller-Hansen F. Statistical stopping criteria for automated screening in systematic reviews. <em>Syst Rev</em> 2020;9:273.</li>
+<li id="r3">van de Schoot R, de Bruin J, Schram R, et al. An open source machine learning framework for efficient and transparent systematic reviews. <em>Nat Mach Intell</em> 2021;3:125–133.</li>
+<li id="r4">Aigner MF, Ganzinger M, Probst P, Rinckens M, Pausch TM. Comparing supervised machine learning and large language models in title-abstract screening. <em>Syst Rev</em> 2026;15:190.</li>
+<li id="r5">Huotala A, Kuutila M, Mäntylä M. SESR-Eval: dataset for evaluating LLMs in the title-abstract screening of systematic reviews. arXiv:2507.19027, 2025.</li>
+<li id="r6">Rahgozar A, Mortezaagha P. Auxiliary uncertainty signals for LLM-assisted systematic review screening: a benchmark across eight Cohen drug-class reviews. arXiv:2608.14551, 2026.</li>
+<li id="r7">Neeleman R, Leenaars CHC, Oud M, et al. Addressing the challenges of reconstructing systematic reviews datasets: a case study and a noisy label filter procedure. <em>Syst Rev</em> 2024;13:69.</li>
+<li id="r8">Fagerberg P, Sallander O, Vikhe Patil K, et al. Audited large language model triage for systematic review screening in national clinical guideline production: validation and prospective deployment. medRxiv 2026. doi:10.64898/2026.06.02.26354724.</li>
+<li id="r9">McLaughlin L, Walz MS, Arries C. In search of ethical procedures for LLM-assisted systematic review production: a proof-of-concept evaluation of selected review components. medRxiv 2026. doi:10.64898/2026.02.18.26346559.</li>
+<li id="r10">NICE. Use of AI in evidence generation: NICE position statement.</li>
+<li id="r11">Flemyng E, Noel-Storr A, Macura B, et al. Position statement on artificial intelligence (AI) use in evidence synthesis across Cochrane, the Campbell Collaboration, JBI and the Collaboration for Environmental Evidence 2025. <em>JBI Evid Synth</em> 2025;23(11):2162–2166.</li>
 </ol>
 
 </main>
