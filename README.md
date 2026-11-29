@@ -54,3 +54,7 @@ Run scripts from the repository root. Full API cost of the main study was about 
 
 - Cohen AM, Hersh WR, Peterson K, Yen PY. Reducing workload in systematic review preparation using automated citation classification. *JAMIA* 2006;13:206–219.
 - Callaghan MW, Müller-Hansen F. Statistical stopping criteria for automated screening in systematic reviews. *Systematic Reviews* 2020;9:273.
+
+## Licence
+
+Code: MIT (see `LICENSE`). Data sources keep their own terms: Cohen et al. (2006) labels, PubMed records and the DERP reports are not redistributed here.
