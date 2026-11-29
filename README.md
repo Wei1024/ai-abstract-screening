@@ -10,7 +10,7 @@ Write-up: [`docs/index.html`](docs/index.html) (draft).
 
 ## Main results (11 held-out reviews)
 
-- The best zero-label LLMs ranked abstracts about as well as a linear SVM trained on ~400 human decisions (WSS@95 0.31–0.33 vs 0.32), at ~US$0.05 per 1,000 abstracts.
+- The two strongest zero-label models tested (both decision models) ranked abstracts about as well as a linear SVM trained on ~400 human decisions (WSS@95 0.31–0.33 vs 0.32), at ~US$0.05 per 1,000 abstracts.
 - A claim fixed before testing (non-inferiority to an SVM trained on 200 labels) **held for abstract-stage decisions and failed for final decisions**.
 - Used as include/exclude classifiers, models recalled only 48–79% of included studies: rank, don't decide.
 - In a simulated workflow, the statistical stopping rule of Callaghan & Müller-Hansen (2020) reached 95% recall in 14/15 reviews but saved 16% of screening (ideal stop: 37%).

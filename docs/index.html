@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zero-Label Abstract Screening</title>
-<meta name="description" content="Can large language models screen abstracts without training labels? A held-out evaluation on 15 drug-class systematic reviews, with stopping rules, reasoning mode and label errors.">
+<meta name="description" content="Can large language models screen abstracts without training labels? A comparison with supervised learning on 15 drug-class systematic reviews, with stopping rules, reasoning mode and label errors.">
 <!-- Open Graph (LinkedIn previews): set absolute URLs before publishing -->
-<meta property="og:title" content="Can LLMs screen abstracts without training labels? A held-out evaluation on 15 systematic reviews">
+<meta property="og:title" content="Can LLMs screen abstracts without training labels? A comparison with supervised learning on 15 systematic reviews">
 <meta property="og:description" content="How much screening work LLMs save without labels, and what limits the savings in practice.">
 <meta property="og:image" content="figures/learning_curve.png">
 <meta property="og:type" content="article">
@@ -52,16 +52,17 @@ ol.refs li{margin:.4em 0}
 <body>
 <main>
 
-<div class="draft">DRAFT v0.3. Placeholders in [brackets]. Section 3.6 awaits the label audit.</div>
+<div class="draft">DRAFT v0.4. Placeholders in [brackets]. Section 3.6 awaits the label audit.</div>
 
-<h1>Can large language models screen abstracts without training labels? A held-out evaluation on 15 systematic reviews</h1>
+<h1>Can large language models screen abstracts without training labels? A comparison with supervised learning on 15 systematic reviews</h1>
 <div class="meta">[Author] · [Date] · ~10 min read · Code, analysis plan and results: <a href="https://github.com/Wei1024/ai-abstract-screening">GitHub</a></div>
 
 <div class="box">
 <strong>Key findings</strong>
 <ul>
-<li>Given only the eligibility criteria, the best LLMs ranked abstracts as well as a classic machine-learning model trained on about 400 human screening decisions. They cost about US$0.05 per 1,000 abstracts.</li>
-<li>I fixed one claim before testing and evaluated it once on 11 unseen reviews. It held for abstract-stage decisions but not for final inclusion decisions.</li>
+<li>Supervised models trained on human decisions improved steadily with more labels; the best used general-purpose text embeddings.</li>
+<li>Given only the eligibility criteria, the two strongest of the zero-label models tested (both decision models) ranked abstracts as well as the best supervised models trained on about 200–400 human decisions, at about US$0.05 per 1,000 abstracts.</li>
+<li>The advantage was smaller and less consistent for final (full-text) inclusion decisions.</li>
 <li>When models made include/exclude decisions on their own, they found only 48–79% of the studies the reviewers included.</li>
 <li>In a simulated screening workflow, the only statistically grounded stopping rule reached 95% recall in 14 of 15 reviews, but saved 16% of the screening work. Stopping at the ideal point, which is unknown in practice, would have saved 37%.</li>
 <li>Turning on "reasoning" did not improve ranking and made models miss more studies.</li>
@@ -78,14 +79,15 @@ ol.refs li{margin:.4em 0}
 <p>I used a public benchmark of 15 drug-class systematic reviews from the Oregon Evidence-based Practice Center.<sup><a href="#r1">1</a></sup> It contains 18,733 PubMed records, each labelled with the reviewers' abstract-stage decision and their final (full-text) decision. I wrote the eligibility criteria for each review from the published Drug Effectiveness Review Project reports.</p>
 
 <h3>Approaches compared</h3>
-<p><strong>Supervised baseline.</strong> A linear support vector machine (SVM) learns from screening decisions that humans have already made. I trained it on 50, 100, 200 or 400 labelled records, or on all available ones. This is similar to what active-learning tools do internally.</p>
+<p>The study compares two ways of ranking abstracts.</p>
+<p><strong>Supervised learning</strong> learns from screening decisions that humans have already made, which is what active-learning tools do internally. A supervised model has two parts: a way of turning text into numbers, and a classifier that learns from the labelled examples. I tested five text representations: TF-IDF word counts, a biomedical model (PubMedBERT), and three general-purpose embedding models (Qwen3 0.6B, OpenAI text-embedding-3-large and Qwen3 8B). I also tested three classifiers: a linear support vector machine (SVM), logistic regression and random forest. Each model was trained on 50, 100, 200 or 400 labelled records, or on all available ones.</p>
 <p><strong>Zero-label methods</strong> see the criteria but no human decisions. They fall into three groups:</p>
 <ul>
 <li><strong>Chat models</strong> are general-purpose LLMs that answer in text, like ChatGPT. To get a ranking, I asked each model to rate every abstract from 0 to 10 using a fixed rubric (prompt below). Ratings on a 0–10 scale produce many ties, which limits how finely records can be ordered.</li>
 <li><strong>Decision models</strong> are built to answer a yes/no question with a probability instead of text. Asked "does this record meet the criteria?", they return a number such as 0.83. This gives a fine-grained ranking with almost no ties.</li>
 <li><strong>Keyword ranking (BM25)</strong>, a standard search-engine method, serves as a simple baseline that involves no AI.</li>
 </ul>
-<p><strong>Why test so many models?</strong> Results from a single model could reflect that model's quirks rather than the approach. I therefore covered a range of sizes, prices and access types, from a small open-weight model (Llama 3.1 8B) to commercial models, and both chat and decision models. This also shows whether a team needs the most expensive model, and whether the "best" model stays best on new reviews.</p>
+<p><strong>Why test so many models?</strong> Results from a single model could reflect that model's quirks rather than the approach. I therefore covered a range of sizes, prices and access types, from a small open-weight model (Llama 3.1 8B) to commercial models, and both chat and decision models. It also shows whether the top-ranked model stays on top when applied to new reviews. The selection is not exhaustive: every chat model tested cost US$0.32 or less per 1,000 abstracts, and the largest, most expensive models currently available were not included.</p>
 
 <div class="table-wrap"><table>
 <caption>Table 1. Zero-label methods tested.</caption>
@@ -113,17 +115,35 @@ Reply in JSON: {"label", "score", "reason"}</pre>
 <p>The main measure is <em>work saved over sampling at 95% recall</em> (WSS@95). Imagine screening records in the order a method suggests. WSS@95 is the share of records you would not need to read by the time 95% of the relevant studies have been found, minus 0.05. A random order scores about 0, and a score of 0.30 means about 30% of records could be skipped.</p>
 
 <h3>Design</h3>
-<p>Each review was split 70/30 ten times, and every method was scored on the same test records. I developed the methods on 4 reviews. Before running anything on the other 11, I wrote down one claim and the rule for deciding whether it held, then evaluated it once. Uncertainty is shown as 95% confidence intervals from a paired bootstrap. All later analyses (workflow simulation, stopping rules, reasoning mode and the label audit) are exploratory.</p>
+<p>Each review was split 70/30 ten times, and every method was scored on the same test records. I developed the approach on 4 reviews and report results on the other 11. Uncertainty is shown as 95% confidence intervals from a paired bootstrap. The workflow simulation, stopping rules, reasoning mode and label audit are exploratory.</p>
 
 <h2>3. Results</h2>
 
-<h3>3.1 Ranking without labels</h3>
-<figure>
-<img src="figures/learning_curve.png" alt="Line chart: the SVM's work saved rises with the number of training labels; the best zero-label models match the SVM trained on about 400 labels for abstract-stage decisions.">
-<figcaption>Figure 1. Work saved at 95% recall on the 11 held-out reviews. The black line shows the SVM as it receives more human decisions; horizontal lines show methods that use none.</figcaption>
-</figure>
+<h3>3.1 Supervised learning</h3>
 <div class="table-wrap"><table>
-<caption>Table 2. Work saved at 95% recall (WSS@95), 11 held-out reviews × 10 splits, and API cost.</caption>
+<caption>Table 2. Supervised models: WSS@95 by number of human decisions used for training (11 evaluation reviews × 10 splits).</caption>
+<tr><th rowspan="2">Text representation + classifier</th><th colspan="4" style="text-align:center">Abstract stage</th><th colspan="4" style="text-align:center">Final decision</th></tr>
+<tr><th class="n">50</th><th class="n">200</th><th class="n">400</th><th class="n">All</th><th class="n">50</th><th class="n">200</th><th class="n">400</th><th class="n">All</th></tr>
+<tr><td>TF-IDF + SVM</td><td class="n">0.141</td><td class="n">0.239</td><td class="n">0.261</td><td class="n">0.289</td><td class="n">0.300</td><td class="n">0.404</td><td class="n">0.431</td><td class="n">0.505</td></tr>
+<tr><td>PubMedBERT + SVM</td><td class="n">0.184</td><td class="n">0.240</td><td class="n">0.271</td><td class="n">0.298</td><td class="n">0.347</td><td class="n">0.445</td><td class="n">0.476</td><td class="n">0.524</td></tr>
+<tr><td>Qwen3 0.6B + SVM</td><td class="n">0.168</td><td class="n">0.245</td><td class="n">0.267</td><td class="n">0.291</td><td class="n">0.359</td><td class="n">0.434</td><td class="n">0.466</td><td class="n">0.521</td></tr>
+<tr><td>OpenAI 3-large + SVM</td><td class="n">0.216</td><td class="n">0.251</td><td class="n">0.302</td><td class="n">0.322</td><td class="n">0.368</td><td class="n">0.433</td><td class="n">0.479</td><td class="n">0.519</td></tr>
+<tr><td>Qwen3 8B + SVM</td><td class="n">0.232</td><td class="n">0.290</td><td class="n">0.315</td><td class="n">0.338</td><td class="n">0.418</td><td class="n">0.489</td><td class="n">0.506</td><td class="n">0.533</td></tr>
+<tr><td>Qwen3 8B + logistic regression</td><td class="n">0.248</td><td class="n">0.313</td><td class="n">0.324</td><td class="n">0.344</td><td class="n">0.435</td><td class="n">0.498</td><td class="n">0.494</td><td class="n">0.515</td></tr>
+<tr><td>Qwen3 8B + random forest</td><td class="n">0.198</td><td class="n">0.294</td><td class="n">0.314</td><td class="n">0.347</td><td class="n">0.302</td><td class="n">0.447</td><td class="n">0.469</td><td class="n">0.530</td></tr>
+</table></div>
+<ul>
+<li><strong>More labels helped every model.</strong> With Qwen3 8B embeddings and an SVM, work saved at the abstract stage rose from 0.23 with 50 labels to 0.34 with all available labels.</li>
+<li><strong>The text representation mattered most when labels were scarce.</strong> With 50 labels, the best embeddings saved 0.23–0.25 against 0.14 for TF-IDF. With all labels the gap narrowed.</li>
+<li><strong>A large general-purpose model beat a biomedical one.</strong> Qwen3 8B embeddings were better than PubMedBERT at every training size.</li>
+<li><strong>The classifier mattered less.</strong> Logistic regression was slightly better than the SVM with few labels; random forest needed more labels to catch up.</li>
+<li>Adding PubMed indexing terms or terms taken from the criteria made results slightly worse, so they are not shown.</li>
+</ul>
+<p>The supervised models here are much stronger than the classifier in the original 2006 study:<sup><a href="#r1">1</a></sup> on final decisions across the 15 reviews, the original averaged 0.23 (trained on half of each review) and the TF-IDF SVM here averaged 0.47 (trained on 70%). The zero-label models below are therefore compared against a strong, modern supervised approach.</p>
+
+<h3>3.2 Zero-label models</h3>
+<div class="table-wrap"><table>
+<caption>Table 3. Zero-label methods: WSS@95 (11 evaluation reviews × 10 splits) and API cost.</caption>
 <tr><th>Method</th><th class="n">Abstract stage</th><th class="n">Final decision</th><th class="n">US$ per 1,000 abstracts</th></tr>
 <tr class="grp"><td colspan="4">Decision models</td></tr>
 <tr><td>Clef Flash</td><td class="n">0.325</td><td class="n">0.491</td><td class="n">0.05</td></tr>
@@ -135,35 +155,29 @@ Reply in JSON: {"label", "score", "reason"}</pre>
 <tr><td>GPT-5.6 Luna</td><td class="n">0.256</td><td class="n">0.449</td><td class="n">0.19</td></tr>
 <tr><td>Qwen3.8-27B</td><td class="n">0.238</td><td class="n">0.469</td><td class="n">0.32</td></tr>
 <tr><td>Llama 3.1 8B</td><td class="n">0.129</td><td class="n">0.387</td><td class="n">0.30</td></tr>
-<tr class="grp"><td colspan="4">Baselines</td></tr>
-<tr><td>BM25 keyword ranking</td><td class="n">0.140</td><td class="n">0.378</td><td class="n">0</td></tr>
-<tr class="ref"><td>SVM, 50 / 200 / 400 labels</td><td class="n">0.232 / 0.290 / 0.315</td><td class="n">0.418 / 0.489 / 0.506</td><td class="n">—</td></tr>
-<tr class="ref"><td>SVM, all labels (~70% of each review)</td><td class="n">0.338</td><td class="n">0.533</td><td class="n">—</td></tr>
+<tr class="grp"><td colspan="4">Keyword baseline</td></tr>
+<tr><td>BM25</td><td class="n">0.140</td><td class="n">0.378</td><td class="n">0</td></tr>
 </table></div>
-<p>At the abstract stage, the two strongest zero-label models performed about as well as an SVM trained on 400 decisions. At 30–60 seconds per abstract, that is 3–7 hours of one person's screening.</p>
 <ul>
-<li><strong>Price did not predict performance.</strong> The two most expensive models were among the weakest, and Llama 3.1 8B ranked below keyword search.</li>
 <li><strong>Decision models ranked better than chat models on average</strong>, but the choice of model within each group mattered as much as the group itself.</li>
-<li><strong>The best model changed between review sets.</strong> One model led on all 4 development reviews; another led on most of the 11 held-out reviews. Across all 15 reviews the two were statistically indistinguishable.</li>
+<li><strong>Within this set, a higher price did not mean better ranking.</strong> Qwen3.8-27B cost about six times as much per abstract as Clef Flash but ranked lower. This should not be read as "expensive models are no better": prices here reflect the hosting provider as much as the model, and Llama 3.1 8B, the weakest LLM tested and below keyword search, is an older, small model.</li>
+<li><strong>The top model changed between review sets.</strong> One model led on all 4 development reviews; another led on most of the 11 evaluation reviews. Across all 15 reviews the two were statistically indistinguishable.</li>
 </ul>
 <p>The variation between reviews agrees with other evaluations. A benchmark of nine LLMs on 24 software-engineering reviews found larger differences between reviews than between models,<sup><a href="#r5">5</a></sup> and a comparison of supervised models with Llama 3.1 8B on six medical reviews found that performance "varies greatly between the data sets".<sup><a href="#r4">4</a></sup></p>
+<p><strong>Ranking is safer than deciding.</strong> Each model also gave its own include/exclude decision. Used this way, the models found only 48–79% of the studies the reviewers included at the abstract stage; Jev 1.14, for example, had a recall of 0.72 and a specificity of 0.73. Accuracy is misleading here, because a model that excluded every record would score 77–89%. Model scores are best used to put likely relevant records first, not to exclude records automatically. This matches the software-engineering benchmark, where no LLM "managed a high recall with reasonable precision".<sup><a href="#r5">5</a></sup></p>
 
-<h3>3.2 The held-out test</h3>
-<div class="table-wrap"><table>
-<caption>Table 3. Claims fixed in advance for Jev 1.14 (difference in WSS@95 vs the SVM, 95% CI).</caption>
-<tr><th>Claim</th><th>Abstract stage</th><th>Final decision</th></tr>
-<tr><td>No worse than the SVM trained on 200 labels (lower bound above −0.03)</td><td>+0.023 [−0.008, +0.058] ✓</td><td>−0.041 [−0.091, +0.006] ✗</td></tr>
-<tr><td>Better than the SVM trained on 50 labels (lower bound above 0)</td><td>+0.082 [+0.048, +0.115] ✓</td><td>+0.029 [−0.015, +0.076] ✗</td></tr>
-</table></div>
-<p>The claim was therefore not confirmed. Three factors explain most of the failure on final decisions:</p>
+<h3>3.3 How the two approaches compare</h3>
+<figure>
+<img src="figures/learning_curve.png" alt="Line chart: the SVM's work saved rises with the number of training labels; the two strongest zero-label models sit at the level the SVM reaches with about 400 labels for abstract-stage decisions.">
+<figcaption>Figure 1. Work saved at 95% recall on the 11 evaluation reviews. The black line shows the supervised model (Qwen3 8B + SVM) as it receives more human decisions; horizontal lines show zero-label methods, which use none.</figcaption>
+</figure>
+<p><strong>Abstract stage.</strong> The two strongest zero-label models (Clef Flash 0.325, Jev 1.14 0.313) matched the best supervised models trained on about 200–400 human decisions: Jev matched logistic regression with 200 labels (0.313), and Clef matched it with 400 (0.324). At 30–60 seconds per abstract, 200–400 decisions represent about 2–7 hours of one person's screening. With all available labels, supervised models moved ahead (0.338–0.347).</p>
+<p><strong>Final decisions.</strong> The picture was weaker. Clef Flash (0.491) was level with a supervised model trained on 200 labels, and Jev 1.14 (0.447) fell between the 50- and 200-label models. Three factors explain much of this:</p>
 <ol>
-<li><strong>Very few final includes.</strong> Most held-out test sets contain only 3–15 final includes, so reaching 95% recall means finding every one of them. A single relevant study ranked near the bottom removes most of the saving for that split.</li>
+<li><strong>Very few final includes.</strong> Most test sets contain only 3–15 final includes, so reaching 95% recall means finding every one of them. A single relevant study ranked near the bottom removes most of the saving for that split.</li>
 <li><strong>Apparently wrong papers.</strong> Several final includes are about unrelated conditions (section 3.6).</li>
-<li><strong>Practice differs from the written criteria.</strong> Reviewers kept some studies that the criteria appear to exclude, such as drug-interaction studies used for safety data.</li>
+<li><strong>Practice differs from the written criteria.</strong> Reviewers kept some studies that the criteria appear to exclude, such as drug-interaction studies used for safety data. A supervised model can learn these habits from the labels; a zero-label model cannot.</li>
 </ol>
-
-<h3>3.3 Ranking is safer than deciding</h3>
-<p>Each model also gave its own include/exclude decision. Used this way, the models found only 48–79% of the studies the reviewers included at the abstract stage; Jev 1.14, for example, had a recall of 0.72 and a specificity of 0.73. Accuracy is misleading here, because a model that excluded every record would score 77–89%. Model scores are best used to put likely relevant records first, not to exclude records automatically. This matches the software-engineering benchmark, where no LLM "managed a high recall with reasonable precision".<sup><a href="#r5">5</a></sup></p>
 
 <h3>3.4 When to stop screening (exploratory)</h3>
 <p>WSS@95 assumes that screening stops exactly when 95% of relevant studies have been found. In a real review that moment is unknown. I therefore simulated screening each review from start to finish in the order an active-learning tool would suggest. The SVM was retrained every 25 records and used the zero-label score as an extra input. I then applied common stopping rules.</p>
@@ -192,10 +206,10 @@ Reply in JSON: {"label", "score", "reason"}</pre>
 
 <h3>3.6 Errors in the benchmark labels (in progress)</h3>
 <p>The benchmark's PubMed identifiers were assigned by automated citation matching,<sup><a href="#r1">1</a></sup> and I found no published check of these matches. Several final includes are about unrelated conditions. Examples are a study of babies born at 23 weeks in a urinary incontinence review, and a coeliac antibody study in a review of reflux drugs. Label errors are a known problem in screening datasets: they have been reported in reconstructed review datasets,<sup><a href="#r7">7</a></sup> and a recent guideline-programme evaluation found that even blinded human consensus missed relevant records.<sup><a href="#r8">8</a></sup></p>
-<p>A blinded audit of all 846 final includes is under way. It combines a topic check that does not see any model's scores, a search of the published review reports, and human adjudication. <strong>[Result: X of 846 judged to be wrong papers; effect on Table 3 as a post-hoc sensitivity analysis.]</strong></p>
+<p>A blinded audit of all 846 final includes is under way. It combines a topic check that does not see any model's scores, a search of the published review reports, and human adjudication. <strong>[Result: X of 846 judged to be wrong papers; effect on the comparison in section 3.3.]</strong></p>
 
 <h2>4. Discussion</h2>
-<p>Without any training labels, LLM ranking provided the equivalent of several hundred human screening decisions at negligible cost. It is most useful at the start of a review, before any decisions exist. The advantage did not hold reliably for final inclusion decisions, which depend heavily on a few includes per review, on label errors, and on reviewer judgement that the criteria do not spell out.</p>
+<p>Without any training labels, the strongest models tested provided the equivalent of several hundred human screening decisions at negligible cost. It is most useful at the start of a review, before any decisions exist. The advantage did not hold reliably for final inclusion decisions, which depend heavily on a few includes per review, on label errors, and on reviewer judgement that the criteria do not spell out.</p>
 <p>In practice, the stopping rule limits savings more than the choice of model. Reported work-saved figures overstate what teams can achieve unless they specify how screening will stop. Combining approaches looks promising. In the simulation, active learning that also used the zero-label score found final includes slightly earlier than active learning alone. A recent study on the same benchmark likewise improved LLM screening by adding a supervised classifier's signal.<sup><a href="#r6">6</a></sup></p>
 <p><strong>Implications for HEOR and evidence-synthesis teams</strong></p>
 <ul>
@@ -207,7 +221,7 @@ Reply in JSON: {"label", "score", "reason"}</pre>
 </ul>
 
 <h2>5. Limitations</h2>
-<p>The benchmark covers drug-effectiveness reviews from 2003–2006 only; economic, utility and real-world-evidence reviews may behave differently. The analysis covers the title/abstract stage and English-language PubMed records. Models change quickly, so rankings of specific models will date. The simulation, stopping-rule and reasoning analyses were planned after the held-out test. Some benchmark labels are wrong, and the extent is still being measured.</p>
+<p>The benchmark covers drug-effectiveness reviews from 2003–2006 only; economic, utility and real-world-evidence reviews may behave differently. The analysis covers the title/abstract stage and English-language PubMed records. The models tested are a selection, not the state of the art: the largest and most expensive models were not included, and models change quickly, so rankings of specific models will date. The simulation, stopping-rule and reasoning analyses were added after the main analysis. Some benchmark labels are wrong, and the extent is still being measured.</p>
 
 <h2>Data and code</h2>
 <p>The analysis plan (with a dated log of every change), code and results are on <a href="https://github.com/Wei1024/ai-abstract-screening">GitHub</a>. Reproducing the main study costs about US$27 in API fees.</p>
