@@ -1,0 +1,21 @@
+# secrets and environment
+.env
+.venv/
+__pycache__/
+.DS_Store
+
+# third-party data: download or regenerate (see README)
+data/cohen/
+data/synergy/
+data/derp/
+data/embeddings/
+# Aigner et al. criteria: no licence, not redistributed
+data/criteria/
+synergy_cache.sqlite
+*.pdf
+
+# label-audit batches contain full PubMed abstracts
+outputs/label_audit/batch_*.json
+
+# personal notes
+IDEAS_consulting_and_product.md

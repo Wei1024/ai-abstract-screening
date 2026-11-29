@@ -1,0 +1,27 @@
+dataset,n,incl,pct_pmid,pct_incl,source_collection,top_concept,works_in_zip,pct_with_title,pct_with_abstract
+Appenzeller-Herzog_2019,2873,26,88.7,0.9,,Medicine,2873,99.8,76.5
+Bos_2018,4878,10,63.4,0.2,,Medicine,4878,100.0,98.7
+Brouwer_2019,38114,62,68.6,0.2,,Psychology,38114,99.9,98.9
+Chou_2003,1908,15,100.0,0.8,10.1197/jamia.M1929,Medicine,1908,99.9,94.2
+Chou_2004,1630,9,100.0,0.6,10.1197/jamia.M1929,Medicine,1630,99.5,88.4
+Donners_2021,258,15,0.4,5.8,,Medicine,258,99.6,96.9
+Hall_2012,8793,104,0.0,1.2,10.1007/s10664-017-9587-0,Computer science,8793,100.0,100.0
+Jeyaraman_2020,1175,96,93.4,8.2,,Medicine,1175,99.8,99.8
+Leenaars_2019,5812,17,85.9,0.3,,Psychology,5812,99.2,99.2
+Leenaars_2020,7216,583,81.7,8.1,,Medicine,7216,99.3,94.8
+Meijboom_2021,882,37,81.4,4.2,,Medicine,882,100.0,93.5
+Menon_2022,975,74,99.9,7.6,,Medicine,975,100.0,99.4
+Moran_2021,5214,111,64.7,2.1,,Biology,5214,99.7,99.2
+Muthu_2021,2719,336,96.3,12.4,,Medicine,2719,100.0,99.1
+Nelson_2002,366,80,100.0,21.9,10.1197/jamia.M1929,Medicine,366,99.7,97.8
+Oud_2018,952,20,79.6,2.1,,Psychology,952,99.8,98.4
+Radjenovic_2013,5935,48,0.0,0.8,10.1007/s10664-017-9587-0,Computer science,5935,100.0,100.0
+Sep_2021,271,40,100.0,14.8,,Psychology,271,100.0,99.6
+Smid_2020,2627,27,33.4,1.0,,Computer science,2627,99.8,95.8
+Walker_2018,48375,762,100.0,1.6,10.1186/s13643-016-0263-z,Biology,48375,99.5,96.8
+Wassenaar_2017,7668,111,100.0,1.4,,Medicine,7668,99.9,94.4
+Wolters_2018,4280,19,80.6,0.4,,Medicine,4280,99.8,91.1
+van_Dis_2020,9128,72,80.1,0.8,,Psychology,9128,99.8,98.2
+van_de_Schoot_2018,4544,38,24.1,0.8,,Psychology,4544,99.9,98.4
+van_der_Valk_2021,725,89,33.0,12.3,,Medicine,725,100.0,98.6
+van_der_Waal_2022,1970,33,1.7,1.7,,Medicine,1970,100.0,99.3

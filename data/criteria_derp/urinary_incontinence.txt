@@ -1,0 +1,12 @@
+# Our own summary of the eligibility criteria in: McDonagh MS, Santa J. Drug Class Review on Agents for Overactive
+# Bladder. Final Report Update 2, May 2005. Oregon Evidence-based Practice Center, OHSU (Drug Effectiveness Review
+# Project). Searches identified 606 original plus 191 update citations (796 in total), close to the 809 in
+# Cohen et al. (2006) Table 3.
+Inclusion:
+Review question: for adults with urinary urge incontinence or overactive bladder, do anticholinergic overactive bladder drugs differ in efficacy (in head-to-head trials and across active- and placebo-controlled trials) or in safety and adverse effects, and are there subgroups (age, race, sex, other medications, comorbidities) for which one drug is more effective or safer?
+Population: adults with symptoms of urge urinary incontinence, overactive bladder or irritable bladder.
+Interventions: flavoxate, oxybutynin, tolterodine or trospium (immediate- or extended-release formulations), compared with another of these drugs, another anticholinergic bladder drug (including ones not marketed in the US), non-drug therapy (e.g. bladder training) or placebo.
+Outcomes: mean change in incontinence episodes per 24 hours; mean change in micturitions per 24 hours; subjective patient or physician assessments of symptoms (severity of bladder problems, perceived urgency, global evaluation of treatment); quality of life; adverse effects, including drug interactions.
+Study designs: for efficacy, randomized controlled trials (controlled clinical trials only); for adverse effects, also clinical trials and observational cohort studies of at least 6 weeks' duration; systematic reviews were also considered. English-language reports only.
+Exclusion:
+Non-English reports. Studies published only as abstracts. Reviews, opinion pieces and letters (no original data). Healthy-volunteer studies or other populations not listed. Drugs not listed or combined therapy where the drug's effect cannot be separated. Uncontrolled short-term studies and case reports. Studies reporting none of the listed outcomes. Solifenacin and darifenacin were not included in this version (deferred to the next update).

@@ -1,0 +1,477 @@
+[
+ {
+  "audit_id": "r0205",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of the listed class."
+ },
+ {
+  "audit_id": "r0796",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of the listed class."
+ },
+ {
+  "audit_id": "r0471",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of the listed class."
+ },
+ {
+  "audit_id": "r0348",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of the listed class."
+ },
+ {
+  "audit_id": "r0344",
+  "verdict": "unsure",
+  "reason": "Verapamil after acute MI; condition not among the CCB review conditions."
+ },
+ {
+  "audit_id": "r0314",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of the listed class."
+ },
+ {
+  "audit_id": "r0779",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of the listed class."
+ },
+ {
+  "audit_id": "r0505",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of the listed class."
+ },
+ {
+  "audit_id": "r0071",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of the listed class."
+ },
+ {
+  "audit_id": "r0515",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of the listed class."
+ },
+ {
+  "audit_id": "r0622",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of the listed class."
+ },
+ {
+  "audit_id": "r0358",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of the listed class."
+ },
+ {
+  "audit_id": "r0079",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of the listed class."
+ },
+ {
+  "audit_id": "r0839",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of the listed class."
+ },
+ {
+  "audit_id": "r0678",
+  "verdict": "unsure",
+  "reason": "GERD prevalence study; not about PPIs."
+ },
+ {
+  "audit_id": "r0671",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of the listed class."
+ },
+ {
+  "audit_id": "r0085",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of the listed class."
+ },
+ {
+  "audit_id": "r0737",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of the listed class."
+ },
+ {
+  "audit_id": "r0590",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of the listed class."
+ },
+ {
+  "audit_id": "r0166",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of the listed class."
+ },
+ {
+  "audit_id": "r0398",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of the listed class."
+ },
+ {
+  "audit_id": "r0491",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of the listed class."
+ },
+ {
+  "audit_id": "r0214",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of the listed class."
+ },
+ {
+  "audit_id": "r0599",
+  "verdict": "unsure",
+  "reason": "In vitro sulfonylurea cholesterol effect in cells; not clinical type 2 diabetes."
+ },
+ {
+  "audit_id": "r0815",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of the listed class."
+ },
+ {
+  "audit_id": "r0764",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of the listed class."
+ },
+ {
+  "audit_id": "r0122",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of the listed class."
+ },
+ {
+  "audit_id": "r0659",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of the listed class."
+ },
+ {
+  "audit_id": "r0512",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of the listed class."
+ },
+ {
+  "audit_id": "r0522",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of the listed class."
+ },
+ {
+  "audit_id": "r0735",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of the listed class."
+ },
+ {
+  "audit_id": "r0305",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of the listed class."
+ },
+ {
+  "audit_id": "r0821",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of the listed class."
+ },
+ {
+  "audit_id": "r0783",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of the listed class."
+ },
+ {
+  "audit_id": "r0354",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of the listed class."
+ },
+ {
+  "audit_id": "r0667",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of the listed class."
+ },
+ {
+  "audit_id": "r0553",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of the listed class."
+ },
+ {
+  "audit_id": "r0411",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of the listed class."
+ },
+ {
+  "audit_id": "r0439",
+  "verdict": "unsure",
+  "reason": "Alendronate (bisphosphonate), not an estrogen."
+ },
+ {
+  "audit_id": "r0254",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of the listed class."
+ },
+ {
+  "audit_id": "r0096",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of the listed class."
+ },
+ {
+  "audit_id": "r0477",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of the listed class."
+ },
+ {
+  "audit_id": "r0127",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of the listed class."
+ },
+ {
+  "audit_id": "r0558",
+  "verdict": "unsure",
+  "reason": "Repaglinide in cystic fibrosis-related diabetes, not type 2 diabetes."
+ },
+ {
+  "audit_id": "r0513",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of the listed class."
+ },
+ {
+  "audit_id": "r0657",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of the listed class."
+ },
+ {
+  "audit_id": "r0419",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of the listed class."
+ },
+ {
+  "audit_id": "r0367",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of the listed class."
+ },
+ {
+  "audit_id": "r0460",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of the listed class."
+ },
+ {
+  "audit_id": "r0200",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of the listed class."
+ },
+ {
+  "audit_id": "r0742",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of the listed class."
+ },
+ {
+  "audit_id": "r0662",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of the listed class."
+ },
+ {
+  "audit_id": "r0756",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of the listed class."
+ },
+ {
+  "audit_id": "r0623",
+  "verdict": "unsure",
+  "reason": "Glucose tolerance and mortality with tolbutamide substudy; loosely related."
+ },
+ {
+  "audit_id": "r0826",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of the listed class."
+ },
+ {
+  "audit_id": "r0626",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of the listed class."
+ },
+ {
+  "audit_id": "r0091",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of the listed class."
+ },
+ {
+  "audit_id": "r0219",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of the listed class."
+ },
+ {
+  "audit_id": "r0177",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of the listed class."
+ },
+ {
+  "audit_id": "r0027",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of the listed class."
+ },
+ {
+  "audit_id": "r0090",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of the listed class."
+ },
+ {
+  "audit_id": "r0724",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of the listed class."
+ },
+ {
+  "audit_id": "r0457",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of the listed class."
+ },
+ {
+  "audit_id": "r0640",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of the listed class."
+ },
+ {
+  "audit_id": "r0760",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of the listed class."
+ },
+ {
+  "audit_id": "r0327",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of the listed class."
+ },
+ {
+  "audit_id": "r0569",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of the listed class."
+ },
+ {
+  "audit_id": "r0353",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of the listed class."
+ },
+ {
+  "audit_id": "r0455",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of the listed class."
+ },
+ {
+  "audit_id": "r0498",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of the listed class."
+ },
+ {
+  "audit_id": "r0389",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of the listed class."
+ },
+ {
+  "audit_id": "r0042",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of the listed class."
+ },
+ {
+  "audit_id": "r0705",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of the listed class."
+ },
+ {
+  "audit_id": "r0827",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of the listed class."
+ },
+ {
+  "audit_id": "r0838",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of the listed class."
+ },
+ {
+  "audit_id": "r0381",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of the listed class."
+ },
+ {
+  "audit_id": "r0231",
+  "verdict": "off topic",
+  "reason": "Endothelin-1 / NF-kB in vascular smooth muscle cells; basic science unrelated to beta blockers."
+ },
+ {
+  "audit_id": "r0433",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of the listed class."
+ },
+ {
+  "audit_id": "r0474",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of the listed class."
+ },
+ {
+  "audit_id": "r0263",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of the listed class."
+ },
+ {
+  "audit_id": "r0039",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of the listed class."
+ },
+ {
+  "audit_id": "r0834",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of the listed class."
+ },
+ {
+  "audit_id": "r0740",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of the listed class."
+ },
+ {
+  "audit_id": "r0107",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of the listed class."
+ },
+ {
+  "audit_id": "r0722",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of the listed class."
+ },
+ {
+  "audit_id": "r0331",
+  "verdict": "unsure",
+  "reason": "Salt intake and renal hyperfiltration in hypertension; CCB link unclear."
+ },
+ {
+  "audit_id": "r0017",
+  "verdict": "unsure",
+  "reason": "TRACE screening population characteristics; drug link loose."
+ },
+ {
+  "audit_id": "r0152",
+  "verdict": "unsure",
+  "reason": "Pharmacogenomics in schizophrenia; not specific to atypical antipsychotic comparison."
+ },
+ {
+  "audit_id": "r0299",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of the listed class."
+ },
+ {
+  "audit_id": "r0688",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of the listed class."
+ },
+ {
+  "audit_id": "r0052",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of the listed class."
+ },
+ {
+  "audit_id": "r0482",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of the listed class."
+ },
+ {
+  "audit_id": "r0167",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of the listed class."
+ },
+ {
+  "audit_id": "r0207",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of the listed class."
+ },
+ {
+  "audit_id": "r0714",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of the listed class."
+ }
+]

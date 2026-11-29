@@ -1,0 +1,11 @@
+# Our own summary of the eligibility criteria in: McDonagh MS, Peterson K. Drug Class Review on Pharmacologic
+# Treatments for ADHD. Final Report (original), September 2005. Oregon Evidence-based Practice Center, OHSU
+# (Drug Effectiveness Review Project). Literature searched to June 2004.
+Inclusion:
+Review question: how do pharmacologic treatments for attention deficit disorders compare in effectiveness, tolerability and safety, including in patient subgroups (age, race, sex, other medications, comorbidities)?
+Population: children, adolescents or adults treated as outpatients for attention deficit disorder (ADD) or attention deficit hyperactivity disorder (ADHD).
+Interventions (immediate- or extended-release forms): stimulants (mixed amphetamine salts, dextroamphetamine, dexmethylphenidate, methylphenidate in any formulation, pemoline), modafinil, atomoxetine, bupropion, clonidine, guanfacine, and the atypical antipsychotics aripiprazole, clozapine, olanzapine, quetiapine, risperidone and ziprasidone.
+Outcomes: symptom response (inattention, hyperactivity-impulsivity, aggression, global ratings), functional capacity (social, academic, occupational), caregiver (parent or teacher) satisfaction, quality of life, overall adverse effects, withdrawals due to adverse effects, serious adverse events, specific adverse events (e.g. liver toxicity, insomnia, appetite loss, growth effects, abuse potential), time to onset and duration of effect.
+Study designs: controlled clinical trials and good-quality systematic reviews; observational studies reporting functional or adverse event outcomes.
+Exclusion:
+Studies that are not about pharmacologic treatment of ADD/ADHD with one of the listed drugs, or that report none of the listed outcomes. Designs other than those listed (e.g. narrative reviews, editorials, case reports).

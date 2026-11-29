@@ -1,0 +1,16 @@
+review,n,incl_abstract,incl_fulltext,pct_incl_abstract,pct_incl_fulltext
+ACEInhibitors,2544,183,41,7.2,1.6
+ADHD,851,84,20,9.9,2.4
+Antihistamines,310,92,16,29.7,5.2
+AtypicalAntipsychotics,1120,363,146,32.4,13.0
+BetaBlockers,2072,302,42,14.6,2.0
+CalciumChannelBlockers,1218,279,100,22.9,8.2
+Estrogens,368,80,80,21.7,21.7
+NSAIDS,393,88,41,22.4,10.4
+Opiods,1915,48,15,2.5,0.8
+OralHypoglycemics,503,139,136,27.6,27.0
+ProtonPumpInhibitors,1333,238,51,17.9,3.8
+SkeletalMuscleRelaxants,1643,34,9,2.1,0.5
+Statins,3465,173,85,5.0,2.5
+Triptans,671,218,24,32.5,3.6
+UrinaryIncontinence,327,78,40,23.9,12.2

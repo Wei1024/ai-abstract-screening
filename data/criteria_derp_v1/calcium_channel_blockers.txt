@@ -1,0 +1,11 @@
+# Our own summary of the eligibility criteria in: McDonagh MS, Eden KB, Peterson K. Drug Class Review on Calcium
+# Channel Blockers. Final Report Update 1 (June 2004) and Update 2 (March 2005), Oregon Evidence-based Practice
+# Center, OHSU (Drug Effectiveness Review Project). The criteria are the same in both updates.
+Inclusion:
+Review question: do calcium channel blockers differ in effectiveness, safety or adverse effects for adults with essential hypertension, angina, supraventricular arrhythmias or systolic dysfunction, including in patient subgroups (age, race, sex, other medications, comorbidities)?
+Population: adults with hypertension (blood pressure of 140/90 mm Hg or higher), angina, supraventricular arrhythmia or supraventricular tachycardia, or systolic dysfunction (left ventricular ejection fraction below 45%).
+Interventions: oral forms of amlodipine, bepridil, diltiazem, felodipine, isradipine, nicardipine, nifedipine, nisoldipine or verapamil, compared with another calcium channel blocker, another oral antihypertensive (ACE inhibitor, beta-blocker, diuretic) or placebo.
+Outcomes: all-cause mortality, cardiovascular mortality, cardiovascular events, quality of life; also kidney failure due to hypertension, angina symptoms (chest pain episodes, nitroglycerin use), rate or rhythm control and stroke in supraventricular arrhythmias, and exercise tolerance, symptoms or NYHA class in systolic dysfunction; adverse events.
+Study designs: for effectiveness, controlled clinical trials (angina studies must last at least 2 months); for adverse events, controlled clinical trials and observational studies.
+Exclusion:
+Non-English reports. Studies not in the listed populations or not using one of the listed oral calcium channel blockers. Angina trials shorter than 2 months. Studies reporting none of the listed outcomes.

@@ -1,0 +1,91 @@
+review,kind,pmid,score,code,title,reason
+ACEInhibitors,high-scoring exclude,10455471,0.98,E,The prognostic significance of a history of systemic hypertension in patients randomised to either placebo or ramipril following acute myocardial infarction: evidence from the AIRE study. Acute Infarction Ramipril Efficacy.,no code given
+ACEInhibitors,high-scoring exclude,11581138,0.98,E,Reduction of cardiovascular risk by regression of electrocardiographic markers of left ventricular hypertrophy by the angiotensin-converting enzyme inhibitor ramipril.,no code given
+ACEInhibitors,high-scoring exclude,7698136,0.98,E,Absence of effect on exercise capacity of 12-weeks treatment with ramipril in patients with moderate congestive heart failure. Ramipril Study Group.,no code given
+ACEInhibitors,low-scoring final include,8759812,0.3,I,Effects of the early administration of zofenopril on onset and progression of congestive heart failure in patients with anterior wall acute myocardial infarction. The SMILE Study Investigators. Survival of Myocardial Infarction Long-term Evaluation.,include
+ACEInhibitors,low-scoring final include,10411363,0.33,I,Effects of the administration of an angiotensin-converting enzyme inhibitor during the acute phase of myocardial infarction in patients with arterial hypertension. SMILE Study Investigators. Survival of Myocardial Infarction Long-term Evaluation.,include
+ACEInhibitors,low-scoring final include,7990904,0.37,I,The effect of the angiotensin-converting-enzyme inhibitor zofenopril on mortality and morbidity after anterior myocardial infarction. The Survival of Myocardial Infarction Long-Term Evaluation (SMILE) Study Investigators.,include
+ADHD,high-scoring exclude,10432470,0.95,2,Effect of methylphenidate on attention in children with attention deficit hyperactivity disorder (ADHD): ERP evidence.,wrong outcome
+ADHD,high-scoring exclude,9700516,0.96,2,Methylphenidate does not modify the impact of response frequency or stimulus sequence on performance and event-related potentials of children with attention deficit hyperactivity disorder.,wrong outcome
+ADHD,high-scoring exclude,11581440,0.99,E,"Randomized, controlled trial of oros methylphenidate once a day in children with attention-deficit/hyperactivity disorder.",no code given
+ADHD,low-scoring final include,12563049,0.72,I,Childhood behavior disorders and injuries among children and youth: a population-based study.,include
+ADHD,low-scoring final include,11462747,0.95,I,Adult ADHD. Controlled medication assessment.,include
+ADHD,low-scoring final include,9432523,0.96,I,Epilepsy and attention deficit hyperactivity disorder: is methylphenidate safe and effective?,include
+Antihistamines,high-scoring exclude,8160562,0.94,E,[Comparative study between 10 and 20 mg of cetirizine in the symptomatic treatment of seasonal allergic rhinoconjunctivitis].,no code given
+Antihistamines,high-scoring exclude,12014063,0.95,E,"[Chronic idiopathic urticaria: effectiveness of fexofenadine. A double-blind, placebo controlled study with 21 patients].",no code given
+Antihistamines,high-scoring exclude,7854994,0.96,E,[Results of treatment with loratadine in patients with chronic urticaria].,no code given
+Antihistamines,low-scoring final include,11588693,0.08,I,Variant effect of first- and second-generation antihistamines as clues to their mechanism of action on the sneeze reflex in the common cold.,include
+Antihistamines,low-scoring final include,12028119,0.1,I,"Comparison of cetirizine, ebastine and loratadine in the treatment of immediate mosquito-bite allergy.",include
+Antihistamines,low-scoring final include,7542992,0.16,I,[Efficacy and safety of loratadine vs terfenadine in the treatment of children with perennial allergic rhinitis. Capacity for inhibiting the positive cutaneous response after antihistaminic treatment].,include
+AtypicalAntipsychotics,high-scoring exclude,12019667,0.95,2,Clinical predictors of response to clozapine treatment in ambulatory patients with schizophrenia.,wrong outcome
+AtypicalAntipsychotics,high-scoring exclude,12530415,0.95,4,Olanzapine treatment for patients with schizophrenia and cocaine abuse.,wrong population
+AtypicalAntipsychotics,high-scoring exclude,9406266,0.95,5,Standard olanzapine versus placebo and ineffective-dose olanzapine in the maintenance treatment of schizophrenia.,wrong publication type
+AtypicalAntipsychotics,low-scoring final include,11738531,0.05,I,Affective reactivity of language and right-ear advantage in schizophrenia.,include
+AtypicalAntipsychotics,low-scoring final include,12042191,0.15,I,Olanzapine versus divalproex in the treatment of acute mania.,include
+AtypicalAntipsychotics,low-scoring final include,10831019,0.23,I,Sudden death in patients receiving clozapine treatment: a preliminary investigation.,include
+BetaBlockers,high-scoring exclude,11862577,0.99,E,Effects of metoprolol CR/XL on mortality and hospitalizations in patients with heart failure and history of hypertension.,no code given
+BetaBlockers,high-scoring exclude,14564329,0.99,5,Metoprolol CR/XL in postmyocardial infarction patients with chronic heart failure: experiences from MERIT-HF.,wrong publication type
+BetaBlockers,high-scoring exclude,9033462,0.99,E,"Randomised, placebo-controlled trial of carvedilol in patients with congestive heart failure due to ischaemic heart disease. Australia/New Zealand Heart Failure Research Collaborative Group.",no code given
+BetaBlockers,low-scoring final include,10826501,0.01,I,Endothelin-1 induces interleukin-6 release via activation of the transcription factor NF-kappaB in human vascular smooth muscle cells.,include
+BetaBlockers,low-scoring final include,12479763,0.06,I,Major outcomes in high-risk hypertensive patients randomized to angiotensin-converting enzyme inhibitor or calcium channel blocker vs diuretic: The Antihypertensive and Lipid-Lowering Treatment to Prevent Heart Attack Trial (ALLHAT).,include
+BetaBlockers,low-scoring final include,10218722,0.63,I,Beta-blocker effects on plasma lipids during prolonged treatment of hypertensive patients with hypercholesterolemia.,include
+CalciumChannelBlockers,high-scoring exclude,8722437,0.94,8,Rationale and design for the Antihypertensive and Lipid Lowering Treatment to Prevent Heart Attack Trial (ALLHAT). ALLHAT Research Group.,background article
+CalciumChannelBlockers,high-scoring exclude,12860576,0.94,2,Symptoms and the distress they cause: comparison of an aldosterone antagonist and a calcium channel blocking agent in patients with systolic hypertension.,wrong outcome
+CalciumChannelBlockers,high-scoring exclude,8173702,0.96,1,The Nordic Diltiazem Study (NORDIL). A prospective intervention trial of calcium antagonist therapy in hypertension.,foreign language
+CalciumChannelBlockers,low-scoring final include,11328214,0.04,I,The risk of limb deficiencies and other congenital abnormalities in children exposed in utero to calcium channel blockers.,include
+CalciumChannelBlockers,low-scoring final include,8733032,0.04,I,Does high salt intake cause hyperfiltration in patients with essential hypertension?,include
+CalciumChannelBlockers,low-scoring final include,12204014,0.09,I,Relationship of antihypertensive treatment regimens and change in blood pressure to risk for heart failure in hypertensive patients randomly assigned to doxazosin or chlorthalidone: further analyses from the Antihypertensive and Lipid-Lowering treatment to prevent Heart Attack Trial.,include
+Estrogens,high-scoring exclude,12648884,0.97,E,"A prospective, randomized, placebo-controlled study of the dose effect of oral oestradiol on menopausal symptoms, psychological well being, and quality of life in postmenopausal Chinese women.",no code given
+Estrogens,high-scoring exclude,12622925,0.97,E,Percutaneous estrogen in prevention of early postmenopausal bone loss in Chinese women.,no code given
+Estrogens,high-scoring exclude,10091204,0.98,E,HRT and Vit D in prevention of non-vertebral fractures in postmenopausal women; a 5 year randomized trial.,no code given
+Estrogens,low-scoring final include,8198628,0.25,I,Nylestriol replacement therapy in postmenopausal women. A three-year prospective study.,include
+Estrogens,low-scoring final include,7502689,0.27,I,Prospective evaluation of calcium and estrogen administration on bone mass and metabolism after ovariectomy.,include
+Estrogens,low-scoring final include,12626212,0.4,I,Combined hormone replacement therapy and risk of breast cancer in a French cohort study of 3175 women.,include
+NSAIDS,high-scoring exclude,12242171,0.98,E,"Efficacy, tolerability, and upper gastrointestinal safety of celecoxib for treatment of osteoarthritis and rheumatoid arthritis: systematic review of randomised controlled trials.",no code given
+NSAIDS,high-scoring exclude,12360461,0.98,E,Stratifying the risk of NSAID-related upper gastrointestinal clinical events: results of a double-blind outcomes study in patients with rheumatoid arthritis.,no code given
+NSAIDS,high-scoring exclude,12369656,0.98,E,A placebo and active comparator-controlled trial of rofecoxib for the treatment of rheumatoid arthritis.,no code given
+NSAIDS,low-scoring final include,11802750,0.31,I,"Ulcer prevention in long-term users of nonsteroidal anti-inflammatory drugs: results of a double-blind, randomized, multicenter, active- and placebo-controlled study of misoprostol vs lansoprazole.",include
+NSAIDS,low-scoring final include,12901032,0.39,I,Interaction of rofecoxib and celecoxib with warfarin.,include
+NSAIDS,low-scoring final include,7611589,0.44,I,"Misoprostol reduces serious gastrointestinal complications in patients with rheumatoid arthritis receiving nonsteroidal anti-inflammatory drugs. A randomized, double-blind, placebo-controlled trial.",include
+Opiods,high-scoring exclude,9087187,0.78,E,"Methadone-related overdose deaths in South Australia, 1984-1994. How safe is methadone prescribing?",no code given
+Opiods,high-scoring exclude,11600260,0.82,E,Successful use of methadone in the treatment of chronic neuropathic pain arising from burn injuries: a case-study.,no code given
+Opiods,high-scoring exclude,14612466,0.83,5,Methadone maintenance therapy and chronic pain.,wrong publication type
+Opiods,low-scoring final include,11331334,0.08,I,Strategies to manage the adverse effects of oral morphine: an evidence-based report.,include
+Opiods,low-scoring final include,12762545,0.53,I,"Methadone-related deaths in Hennepin County, Minnesota: 1992-2002.",include
+Opiods,low-scoring final include,12215866,0.65,I,Transdermal fentanyl for the treatment of back pain caused by vertebral osteoporosis.,include
+OralHypoglycemics,high-scoring exclude,9096964,0.92,2,Sulfonylurea treatment prevents recurrence of hyperglycemia in obese African-American patients with a history of hyperglycemic crises.,wrong outcome
+OralHypoglycemics,high-scoring exclude,12401757,0.92,3,A comparison of the effects of rosiglitazone and glyburide on cardiovascular function and glycemic control in patients with type 2 diabetes.,wrong drug
+OralHypoglycemics,high-scoring exclude,12674176,0.93,3,Efficacy and safety of nateglinide in the treatment of type II diabetes mellitus.,wrong drug
+OralHypoglycemics,low-scoring final include,9551006,0.02,I,Modeling all-cause mortality: projections of the impact of smoking cessation based on the NHEFS. NHANES I Epidemiologic Follow-up Study.,include
+OralHypoglycemics,low-scoring final include,10199430,0.04,I,Relationship between fasting plasma glucose and glycosylated hemoglobin: potential for false-positive diagnoses of type 2 diabetes using new diagnostic criteria.,include
+OralHypoglycemics,low-scoring final include,10082152,0.05,I,Effects of K(ATP) channel blockade by glibenclamide on the warm-up phenomenon.,include
+ProtonPumpInhibitors,high-scoring exclude,9663727,0.98,E,Omeprazole 20 or 40 mg daily for healing gastroduodenal ulcers in patients receiving non-steroidal anti-inflammatory drugs.,no code given
+ProtonPumpInhibitors,high-scoring exclude,10741935,0.99,E,"Efficacy and tolerability of 20 mg pantoprazole versus 300 mg ranitidine in patients with mild reflux-oesophagitis: a randomized, double-blind, parallel, and multicentre study.",no code given
+ProtonPumpInhibitors,high-scoring exclude,12381251,0.99,2,Randomised controlled trial of pantoprazole versus ranitidine for the treatment of uninvestigated heartburn in primary care.,wrong outcome
+ProtonPumpInhibitors,low-scoring final include,7884170,0.01,I,"Comparison of serum anti-gliadin, anti-endomysium, and anti-jejunum antibodies in adult celiac sprue.",include
+ProtonPumpInhibitors,low-scoring final include,9136821,0.1,I,"Prevalence and clinical spectrum of gastroesophageal reflux: a population-based study in Olmsted County, Minnesota.",include
+ProtonPumpInhibitors,low-scoring final include,11421865,0.42,I,Proton pump inhibitors versus H2-antagonists: a meta-analysis of their efficacy in treating bleeding peptic ulcer.,include
+SkeletalMuscleRelaxants,high-scoring exclude,12230733,0.73,E,Chronic tension-type headache.,no code given
+SkeletalMuscleRelaxants,high-scoring exclude,9074844,0.92,2,"Tizanidine. A review of its pharmacology, clinical efficacy and tolerability in the management of spasticity associated with cerebral and spinal disorders.",wrong outcome
+SkeletalMuscleRelaxants,high-scoring exclude,12809957,0.94,E,Efficacy of a low-dose regimen of cyclobenzaprine hydrochloride in acute skeletal muscle spasm: results of two placebo-controlled trials.,no code given
+SkeletalMuscleRelaxants,low-scoring final include,8290087,0.01,I,"Epilepsy, psychosis, and schizophrenia: clinical and neuropathologic correlations.",include
+SkeletalMuscleRelaxants,low-scoring final include,8290095,0.07,I,Long-term botulinum toxin treatment of focal hand dystonia.,include
+SkeletalMuscleRelaxants,low-scoring final include,11372804,0.18,I,Abuse of combinations of carisoprodol and tramadol.,include
+Statins,high-scoring exclude,9669262,0.99,E,Effect of pravastatin on cardiovascular events in women after myocardial infarction: the cholesterol and recurrent events (CARE) trial.,no code given
+Statins,high-scoring exclude,9892586,0.99,E,Reduction of stroke incidence after myocardial infarction with pravastatin: the Cholesterol and Recurrent Events (CARE) study. The Care Investigators.,no code given
+Statins,high-scoring exclude,10922421,0.99,E,Pravastatin therapy and the risk of stroke.,no code given
+Statins,low-scoring final include,11368702,0.19,I,"Executive Summary of The Third Report of The National Cholesterol Education Program (NCEP) Expert Panel on Detection, Evaluation, And Treatment of High Blood Cholesterol In Adults (Adult Treatment Panel III).",include
+Statins,low-scoring final include,14568856,0.4,I,Effects of statins on nonlipid serum markers associated with cardiovascular disease: a systematic review.,include
+Statins,low-scoring final include,10637210,0.49,I,Current perspectives on statins.,include
+Triptans,high-scoring exclude,14531480,0.97,3,"Pain-free results with sumatriptan taken at the first sign of migraine pain: 2 randomized, double-blind, placebo-controlled studies.",wrong drug
+Triptans,high-scoring exclude,14551015,0.97,4,Pain-free efficacy after treatment with sumatriptan in the mild pain phase of menstrually associated migraine.,wrong population
+Triptans,high-scoring exclude,12044621,0.97,E,Pharmacological treatments for acute migraine: quantitative systematic review.,no code given
+Triptans,low-scoring final include,9754503,0.2,I,Emergency management of migraine: is the headache really over?,include
+Triptans,low-scoring final include,12534326,0.58,I,Tolerability of the triptans: clinical implications.,include
+Triptans,low-scoring final include,12353056,0.67,I,"Almotriptan, a new anti-migraine agent: a review.",include
+UrinaryIncontinence,high-scoring exclude,12601517,0.98,E,A new once-daily formulation of tolterodine provides superior efficacy and is well tolerated in women with overactive bladder.,no code given
+UrinaryIncontinence,high-scoring exclude,12893326,0.98,E,Comparative efficacy and safety of transdermal oxybutynin and oral tolterodine versus placebo in previously treated patients with urge and mixed urinary incontinence.,no code given
+UrinaryIncontinence,high-scoring exclude,12934777,0.99,E,"Prospective, randomized, double-blind study of the efficacy and tolerability of the extended-release formulations of oxybutynin and tolterodine for overactive bladder: results of the OPERA trial.",no code given
+UrinaryIncontinence,low-scoring final include,10636496,0.01,I,Pregnancy outcomes in healthy nulliparas who developed hypertension. Calcium for Preeclampsia Prevention Study Group.,include
+UrinaryIncontinence,low-scoring final include,11152906,0.01,I,Neonatal outcome of infants born at 23 weeks' gestation.,include
+UrinaryIncontinence,low-scoring final include,9516036,0.07,I,The pharmacokinetics of oxybutynin is unaffected by gender and contraceptive steroids.,include

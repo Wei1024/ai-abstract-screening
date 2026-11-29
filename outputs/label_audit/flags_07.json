@@ -1,0 +1,477 @@
+[
+ {
+  "audit_id": "r0795",
+  "verdict": "on topic",
+  "reason": "Condition and drug class match the review topic"
+ },
+ {
+  "audit_id": "r0082",
+  "verdict": "on topic",
+  "reason": "Condition and drug class match the review topic"
+ },
+ {
+  "audit_id": "r0369",
+  "verdict": "on topic",
+  "reason": "Condition and drug class match the review topic"
+ },
+ {
+  "audit_id": "r0562",
+  "verdict": "on topic",
+  "reason": "Condition and drug class match the review topic"
+ },
+ {
+  "audit_id": "r0650",
+  "verdict": "on topic",
+  "reason": "Condition and drug class match the review topic"
+ },
+ {
+  "audit_id": "r0333",
+  "verdict": "on topic",
+  "reason": "Condition and drug class match the review topic"
+ },
+ {
+  "audit_id": "r0179",
+  "verdict": "on topic",
+  "reason": "Condition and drug class match the review topic"
+ },
+ {
+  "audit_id": "r0547",
+  "verdict": "unsure",
+  "reason": "Insulin combination therapy in T2DM; abstract missing, unclear if sulfonylurea involved"
+ },
+ {
+  "audit_id": "r0378",
+  "verdict": "on topic",
+  "reason": "Condition and drug class match the review topic"
+ },
+ {
+  "audit_id": "r0283",
+  "verdict": "on topic",
+  "reason": "Condition and drug class match the review topic"
+ },
+ {
+  "audit_id": "r0664",
+  "verdict": "on topic",
+  "reason": "Condition and drug class match the review topic"
+ },
+ {
+  "audit_id": "r0171",
+  "verdict": "on topic",
+  "reason": "Condition and drug class match the review topic"
+ },
+ {
+  "audit_id": "r0526",
+  "verdict": "unsure",
+  "reason": "Glibenclamide in diabetics with angina; drug on topic but focus is ischaemic preconditioning"
+ },
+ {
+  "audit_id": "r0535",
+  "verdict": "unsure",
+  "reason": "General review of T2DM cardiovascular risk interventions, drug class unclear"
+ },
+ {
+  "audit_id": "r0243",
+  "verdict": "on topic",
+  "reason": "Condition and drug class match the review topic"
+ },
+ {
+  "audit_id": "r0784",
+  "verdict": "on topic",
+  "reason": "Condition and drug class match the review topic"
+ },
+ {
+  "audit_id": "r0701",
+  "verdict": "on topic",
+  "reason": "Condition and drug class match the review topic"
+ },
+ {
+  "audit_id": "r0501",
+  "verdict": "unsure",
+  "reason": "Glibenclamide K-ATP blockade warm-up; population likely CAD, mechanistic"
+ },
+ {
+  "audit_id": "r0139",
+  "verdict": "on topic",
+  "reason": "Condition and drug class match the review topic"
+ },
+ {
+  "audit_id": "r0510",
+  "verdict": "on topic",
+  "reason": "Condition and drug class match the review topic"
+ },
+ {
+  "audit_id": "r0271",
+  "verdict": "unsure",
+  "reason": "ACE inhibitor in diabetic hypertension; not clearly a CCB paper"
+ },
+ {
+  "audit_id": "r0345",
+  "verdict": "on topic",
+  "reason": "Condition and drug class match the review topic"
+ },
+ {
+  "audit_id": "r0249",
+  "verdict": "on topic",
+  "reason": "Condition and drug class match the review topic"
+ },
+ {
+  "audit_id": "r0233",
+  "verdict": "on topic",
+  "reason": "Condition and drug class match the review topic"
+ },
+ {
+  "audit_id": "r0592",
+  "verdict": "on topic",
+  "reason": "Condition and drug class match the review topic"
+ },
+ {
+  "audit_id": "r0682",
+  "verdict": "on topic",
+  "reason": "Condition and drug class match the review topic"
+ },
+ {
+  "audit_id": "r0275",
+  "verdict": "on topic",
+  "reason": "Condition and drug class match the review topic"
+ },
+ {
+  "audit_id": "r0267",
+  "verdict": "on topic",
+  "reason": "Condition and drug class match the review topic"
+ },
+ {
+  "audit_id": "r0612",
+  "verdict": "on topic",
+  "reason": "Condition and drug class match the review topic"
+ },
+ {
+  "audit_id": "r0608",
+  "verdict": "unsure",
+  "reason": "Glipizide mechanism in healthy volunteers, not T2DM"
+ },
+ {
+  "audit_id": "r0503",
+  "verdict": "off topic",
+  "reason": "Diagnostic FPG/HbA1c relationship, no drug"
+ },
+ {
+  "audit_id": "r0095",
+  "verdict": "on topic",
+  "reason": "Condition and drug class match the review topic"
+ },
+ {
+  "audit_id": "r0828",
+  "verdict": "on topic",
+  "reason": "Condition and drug class match the review topic"
+ },
+ {
+  "audit_id": "r0288",
+  "verdict": "on topic",
+  "reason": "Condition and drug class match the review topic"
+ },
+ {
+  "audit_id": "r0265",
+  "verdict": "on topic",
+  "reason": "Condition and drug class match the review topic"
+ },
+ {
+  "audit_id": "r0087",
+  "verdict": "on topic",
+  "reason": "Condition and drug class match the review topic"
+ },
+ {
+  "audit_id": "r0668",
+  "verdict": "on topic",
+  "reason": "Condition and drug class match the review topic"
+ },
+ {
+  "audit_id": "r0483",
+  "verdict": "on topic",
+  "reason": "Condition and drug class match the review topic"
+ },
+ {
+  "audit_id": "r0215",
+  "verdict": "on topic",
+  "reason": "Condition and drug class match the review topic"
+ },
+ {
+  "audit_id": "r0791",
+  "verdict": "on topic",
+  "reason": "Condition and drug class match the review topic"
+ },
+ {
+  "audit_id": "r0131",
+  "verdict": "on topic",
+  "reason": "Condition and drug class match the review topic"
+ },
+ {
+  "audit_id": "r0413",
+  "verdict": "on topic",
+  "reason": "Condition and drug class match the review topic"
+ },
+ {
+  "audit_id": "r0016",
+  "verdict": "on topic",
+  "reason": "Condition and drug class match the review topic"
+ },
+ {
+  "audit_id": "r0755",
+  "verdict": "on topic",
+  "reason": "Condition and drug class match the review topic"
+ },
+ {
+  "audit_id": "r0617",
+  "verdict": "on topic",
+  "reason": "Condition and drug class match the review topic"
+ },
+ {
+  "audit_id": "r0427",
+  "verdict": "on topic",
+  "reason": "Condition and drug class match the review topic"
+ },
+ {
+  "audit_id": "r0428",
+  "verdict": "on topic",
+  "reason": "Condition and drug class match the review topic"
+ },
+ {
+  "audit_id": "r0770",
+  "verdict": "on topic",
+  "reason": "Condition and drug class match the review topic"
+ },
+ {
+  "audit_id": "r0771",
+  "verdict": "on topic",
+  "reason": "Condition and drug class match the review topic"
+ },
+ {
+  "audit_id": "r0704",
+  "verdict": "on topic",
+  "reason": "Condition and drug class match the review topic"
+ },
+ {
+  "audit_id": "r0110",
+  "verdict": "on topic",
+  "reason": "Condition and drug class match the review topic"
+ },
+ {
+  "audit_id": "r0113",
+  "verdict": "unsure",
+  "reason": "Placebo response in first-episode mania; drug link unclear"
+ },
+ {
+  "audit_id": "r0030",
+  "verdict": "on topic",
+  "reason": "Condition and drug class match the review topic"
+ },
+ {
+  "audit_id": "r0001",
+  "verdict": "on topic",
+  "reason": "Condition and drug class match the review topic"
+ },
+ {
+  "audit_id": "r0706",
+  "verdict": "on topic",
+  "reason": "Condition and drug class match the review topic"
+ },
+ {
+  "audit_id": "r0129",
+  "verdict": "unsure",
+  "reason": "Language dysfunction in schizophrenia; no antipsychotic evident"
+ },
+ {
+  "audit_id": "r0541",
+  "verdict": "unsure",
+  "reason": "Review of intensive glycaemic control; drug class not specific"
+ },
+ {
+  "audit_id": "r0172",
+  "verdict": "on topic",
+  "reason": "Condition and drug class match the review topic"
+ },
+ {
+  "audit_id": "r0829",
+  "verdict": "on topic",
+  "reason": "Condition and drug class match the review topic"
+ },
+ {
+  "audit_id": "r0257",
+  "verdict": "on topic",
+  "reason": "Condition and drug class match the review topic"
+ },
+ {
+  "audit_id": "r0258",
+  "verdict": "on topic",
+  "reason": "Condition and drug class match the review topic"
+ },
+ {
+  "audit_id": "r0689",
+  "verdict": "unsure",
+  "reason": "Tizanidine in tension-type headache, not spasticity/musculoskeletal"
+ },
+ {
+  "audit_id": "r0125",
+  "verdict": "unsure",
+  "reason": "Placebo response/suicide in antipsychotic trials FDA data; loosely related"
+ },
+ {
+  "audit_id": "r0624",
+  "verdict": "on topic",
+  "reason": "Condition and drug class match the review topic"
+ },
+ {
+  "audit_id": "r0011",
+  "verdict": "on topic",
+  "reason": "Condition and drug class match the review topic"
+ },
+ {
+  "audit_id": "r0563",
+  "verdict": "unsure",
+  "reason": "Sibutramine for obesity in T2DM, not a sulfonylurea study"
+ },
+ {
+  "audit_id": "r0677",
+  "verdict": "on topic",
+  "reason": "Condition and drug class match the review topic"
+ },
+ {
+  "audit_id": "r0180",
+  "verdict": "on topic",
+  "reason": "Condition and drug class match the review topic"
+ },
+ {
+  "audit_id": "r0051",
+  "verdict": "on topic",
+  "reason": "Condition and drug class match the review topic"
+ },
+ {
+  "audit_id": "r0655",
+  "verdict": "on topic",
+  "reason": "Condition and drug class match the review topic"
+ },
+ {
+  "audit_id": "r0135",
+  "verdict": "on topic",
+  "reason": "Condition and drug class match the review topic"
+ },
+ {
+  "audit_id": "r0279",
+  "verdict": "on topic",
+  "reason": "Condition and drug class match the review topic"
+ },
+ {
+  "audit_id": "r0492",
+  "verdict": "unsure",
+  "reason": "Oral morphine adverse effect management; long-acting status unclear"
+ },
+ {
+  "audit_id": "r0040",
+  "verdict": "on topic",
+  "reason": "Condition and drug class match the review topic"
+ },
+ {
+  "audit_id": "r0532",
+  "verdict": "unsure",
+  "reason": "Oral hypoglycemics in gestational diabetes, not T2DM"
+ },
+ {
+  "audit_id": "r0228",
+  "verdict": "on topic",
+  "reason": "Condition and drug class match the review topic"
+ },
+ {
+  "audit_id": "r0434",
+  "verdict": "on topic",
+  "reason": "Condition and drug class match the review topic"
+ },
+ {
+  "audit_id": "r0276",
+  "verdict": "on topic",
+  "reason": "Condition and drug class match the review topic"
+ },
+ {
+  "audit_id": "r0393",
+  "verdict": "on topic",
+  "reason": "Condition and drug class match the review topic"
+ },
+ {
+  "audit_id": "r0546",
+  "verdict": "unsure",
+  "reason": "Glibenclamide in cirrhosis, not diabetes"
+ },
+ {
+  "audit_id": "r0458",
+  "verdict": "on topic",
+  "reason": "Condition and drug class match the review topic"
+ },
+ {
+  "audit_id": "r0736",
+  "verdict": "on topic",
+  "reason": "Condition and drug class match the review topic"
+ },
+ {
+  "audit_id": "r0057",
+  "verdict": "on topic",
+  "reason": "Condition and drug class match the review topic"
+ },
+ {
+  "audit_id": "r0799",
+  "verdict": "on topic",
+  "reason": "Condition and drug class match the review topic"
+ },
+ {
+  "audit_id": "r0409",
+  "verdict": "on topic",
+  "reason": "Condition and drug class match the review topic"
+ },
+ {
+  "audit_id": "r0154",
+  "verdict": "on topic",
+  "reason": "Condition and drug class match the review topic"
+ },
+ {
+  "audit_id": "r0392",
+  "verdict": "on topic",
+  "reason": "Condition and drug class match the review topic"
+ },
+ {
+  "audit_id": "r0552",
+  "verdict": "on topic",
+  "reason": "Condition and drug class match the review topic"
+ },
+ {
+  "audit_id": "r0364",
+  "verdict": "unsure",
+  "reason": "AF rate control regimens; CCB involvement unclear"
+ },
+ {
+  "audit_id": "r0823",
+  "verdict": "on topic",
+  "reason": "Condition and drug class match the review topic"
+ },
+ {
+  "audit_id": "r0687",
+  "verdict": "on topic",
+  "reason": "Condition and drug class match the review topic"
+ },
+ {
+  "audit_id": "r0211",
+  "verdict": "on topic",
+  "reason": "Condition and drug class match the review topic"
+ },
+ {
+  "audit_id": "r0022",
+  "verdict": "on topic",
+  "reason": "Condition and drug class match the review topic"
+ },
+ {
+  "audit_id": "r0842",
+  "verdict": "unsure",
+  "reason": "Oxybutynin cognitive effects in healthy older volunteers, not OAB patients"
+ },
+ {
+  "audit_id": "r0134",
+  "verdict": "on topic",
+  "reason": "Condition and drug class match the review topic"
+ }
+]

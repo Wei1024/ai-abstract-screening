@@ -1,0 +1,15 @@
+# Our own summary of the eligibility criteria in: McDonagh MS, Eden KB, Peterson K. Drug Class Review on
+# Calcium Channel Blockers. Final Report Update 2, March 2005. Oregon Evidence-based Practice Center, OHSU
+# (Drug Effectiveness Review Project). Update 1 identified 3,480 citations and Update 2 added 1,533; Cohen et
+# al. (2006) Table 3 lists 3,717, between the two, so the labels likely come from Update 2 in progress.
+# Update 1 (June 2004) states the same key questions, populations, drugs, comparators and outcomes; the only
+# difference is that Update 1 used clinical trials alone for adverse events, while Update 2 added observational
+# studies of adverse events.
+Inclusion:
+Review question: for adults with essential hypertension (blood pressure at least 140/90 mm Hg), angina, supraventricular arrhythmias or systolic dysfunction (LVEF below 45%), do calcium channel blockers differ in effectiveness or in safety and adverse effects, and are there subgroups (age, race, sex, other medications, comorbidities) for which one CCB is more effective or causes fewer adverse effects?
+Population: adults with essential hypertension (at least 140/90 mm Hg), angina, supraventricular arrhythmia or supraventricular tachycardia, or systolic dysfunction (LVEF below 45%).
+Interventions: oral forms (immediate or extended release) of amlodipine, bepridil, diltiazem, felodipine, isradipine, nicardipine, nifedipine, nisoldipine or verapamil, compared with another CCB, another oral antihypertensive (ACE inhibitor, beta blocker, diuretic) or placebo.
+Outcomes: for all conditions, all-cause mortality, cardiovascular mortality, cardiovascular events and quality of life; hypertension: renal failure due to hypertension; angina: symptoms (chest pain episodes, sublingual nitroglycerin use); supraventricular arrhythmia: rate or rhythm control and stroke; systolic dysfunction: exercise tolerance, subjective symptom assessments, NYHA class; adverse events and adverse event rates.
+Study designs: for effectiveness, controlled clinical trials only (randomized or not); for adverse events, controlled clinical trials and observational studies. Angina studies must last at least 2 months. English-language reports only.
+Exclusion:
+The report gives few explicit exclusions; these follow from its inclusion limits and flow diagram. Non-English reports. Children. Populations, drugs or outcomes not listed (e.g. hypertension trials reporting only blood pressure lowering without health outcomes; non-oral CCB formulations). Angina studies shorter than 2 months. Reviews, opinion pieces and letters (no original data). Results published only as abstracts. For effectiveness, studies that are not controlled trials.

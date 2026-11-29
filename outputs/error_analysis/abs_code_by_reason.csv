@@ -1,0 +1,11 @@
+,n,mean_p,jev_includes,in_top20
+1 foreign language,190,0.448,0.442,0.168
+2 wrong outcome,430,0.428,0.465,0.205
+3 wrong drug,709,0.248,0.22,0.169
+4 wrong population,495,0.126,0.065,0.024
+5 wrong publication type,1172,0.375,0.369,0.113
+6 wrong design,233,0.353,0.33,0.124
+7 wrong duration,76,0.466,0.447,0.171
+8 background article,50,0.494,0.52,0.38
+9 abstract only,5,0.028,0.0,0.0
+E no code given,12910,0.311,0.3,0.155

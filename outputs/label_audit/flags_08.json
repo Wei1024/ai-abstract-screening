@@ -1,0 +1,432 @@
+[
+ {
+  "audit_id": "r0430",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of its class"
+ },
+ {
+  "audit_id": "r0146",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of its class"
+ },
+ {
+  "audit_id": "r0108",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of its class"
+ },
+ {
+  "audit_id": "r0322",
+  "verdict": "unsure",
+  "reason": "Antihypertensive QoL trial; unclear if CCB is a studied drug"
+ },
+ {
+  "audit_id": "r0217",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of its class"
+ },
+ {
+  "audit_id": "r0352",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of its class"
+ },
+ {
+  "audit_id": "r0593",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of its class"
+ },
+ {
+  "audit_id": "r0591",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of its class"
+ },
+ {
+  "audit_id": "r0695",
+  "verdict": "unsure",
+  "reason": "Botulinum toxin for focal dystonia; not clearly a skeletal muscle relaxant or spasticity/MSK condition"
+ },
+ {
+  "audit_id": "r0188",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of its class"
+ },
+ {
+  "audit_id": "r0751",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of its class"
+ },
+ {
+  "audit_id": "r0341",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of its class"
+ },
+ {
+  "audit_id": "r0778",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of its class"
+ },
+ {
+  "audit_id": "r0003",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of its class"
+ },
+ {
+  "audit_id": "r0781",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of its class"
+ },
+ {
+  "audit_id": "r0806",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of its class"
+ },
+ {
+  "audit_id": "r0490",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of its class"
+ },
+ {
+  "audit_id": "r0143",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of its class"
+ },
+ {
+  "audit_id": "r0797",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of its class"
+ },
+ {
+  "audit_id": "r0414",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of its class"
+ },
+ {
+  "audit_id": "r0066",
+  "verdict": "unsure",
+  "reason": "Antihistamines for mosquito-bite allergy, not rhinitis/urticaria"
+ },
+ {
+  "audit_id": "r0675",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of its class"
+ },
+ {
+  "audit_id": "r0076",
+  "verdict": "unsure",
+  "reason": "H1 antagonists in pruritic dermatoses, not rhinitis/urticaria"
+ },
+ {
+  "audit_id": "r0749",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of its class"
+ },
+ {
+  "audit_id": "r0465",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of its class"
+ },
+ {
+  "audit_id": "r0156",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of its class"
+ },
+ {
+  "audit_id": "r0466",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of its class"
+ },
+ {
+  "audit_id": "r0658",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of its class"
+ },
+ {
+  "audit_id": "r0390",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of its class"
+ },
+ {
+  "audit_id": "r0193",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of its class"
+ },
+ {
+  "audit_id": "r0280",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of its class"
+ },
+ {
+  "audit_id": "r0757",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of its class"
+ },
+ {
+  "audit_id": "r0536",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of its class"
+ },
+ {
+  "audit_id": "r0818",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of its class"
+ },
+ {
+  "audit_id": "r0571",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of its class"
+ },
+ {
+  "audit_id": "r0441",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of its class"
+ },
+ {
+  "audit_id": "r0021",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of its class"
+ },
+ {
+  "audit_id": "r0700",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of its class"
+ },
+ {
+  "audit_id": "r0431",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of its class"
+ },
+ {
+  "audit_id": "r0444",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of its class"
+ },
+ {
+  "audit_id": "r0574",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of its class"
+ },
+ {
+  "audit_id": "r0499",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of its class"
+ },
+ {
+  "audit_id": "r0301",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of its class"
+ },
+ {
+  "audit_id": "r0598",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of its class"
+ },
+ {
+  "audit_id": "r0319",
+  "verdict": "unsure",
+  "reason": "Low-dose antihypertensive combinations; unclear if CCB involved"
+ },
+ {
+  "audit_id": "r0637",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of its class"
+ },
+ {
+  "audit_id": "r0282",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of its class"
+ },
+ {
+  "audit_id": "r0307",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of its class"
+ },
+ {
+  "audit_id": "r0613",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of its class"
+ },
+ {
+  "audit_id": "r0240",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of its class"
+ },
+ {
+  "audit_id": "r0561",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of its class"
+ },
+ {
+  "audit_id": "r0570",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of its class"
+ },
+ {
+  "audit_id": "r0699",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of its class"
+ },
+ {
+  "audit_id": "r0681",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of its class"
+ },
+ {
+  "audit_id": "r0616",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of its class"
+ },
+ {
+  "audit_id": "r0317",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of its class"
+ },
+ {
+  "audit_id": "r0780",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of its class"
+ },
+ {
+  "audit_id": "r0719",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of its class"
+ },
+ {
+  "audit_id": "r0753",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of its class"
+ },
+ {
+  "audit_id": "r0800",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of its class"
+ },
+ {
+  "audit_id": "r0568",
+  "verdict": "unsure",
+  "reason": "Adherence to antihyperglycemic therapy generally; sulfonylurea role unclear"
+ },
+ {
+  "audit_id": "r0302",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of its class"
+ },
+ {
+  "audit_id": "r0782",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of its class"
+ },
+ {
+  "audit_id": "r0073",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of its class"
+ },
+ {
+  "audit_id": "r0775",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of its class"
+ },
+ {
+  "audit_id": "r0115",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of its class"
+ },
+ {
+  "audit_id": "r0287",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of its class"
+ },
+ {
+  "audit_id": "r0191",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of its class"
+ },
+ {
+  "audit_id": "r0496",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of its class"
+ },
+ {
+  "audit_id": "r0104",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of its class"
+ },
+ {
+  "audit_id": "r0176",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of its class"
+ },
+ {
+  "audit_id": "r0007",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of its class"
+ },
+ {
+  "audit_id": "r0487",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of its class"
+ },
+ {
+  "audit_id": "r0351",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of its class"
+ },
+ {
+  "audit_id": "r0581",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of its class"
+ },
+ {
+  "audit_id": "r0639",
+  "verdict": "unsure",
+  "reason": "H. pylori regimen meta-analysis; PPI role unclear"
+ },
+ {
+  "audit_id": "r0377",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of its class"
+ },
+ {
+  "audit_id": "r0078",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of its class"
+ },
+ {
+  "audit_id": "r0632",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of its class"
+ },
+ {
+  "audit_id": "r0315",
+  "verdict": "unsure",
+  "reason": "Antihypertensive use and breast cancer risk; CCB only loosely related"
+ },
+ {
+  "audit_id": "r0029",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of its class"
+ },
+ {
+  "audit_id": "r0425",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of its class"
+ },
+ {
+  "audit_id": "r0184",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of its class"
+ },
+ {
+  "audit_id": "r0504",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of its class"
+ },
+ {
+  "audit_id": "r0801",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of its class"
+ },
+ {
+  "audit_id": "r0607",
+  "verdict": "on topic",
+  "reason": "Concerns the review condition and a drug of its class"
+ }
+]

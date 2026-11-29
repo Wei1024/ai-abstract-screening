@@ -1,0 +1,9 @@
+target,strategy,wss95,screened_95,screened_100
+abstract,al_jev_feat,0.319,0.631,0.91
+abstract,al_jev_seed,0.328,0.622,0.899
+abstract,al_random,0.321,0.629,0.9
+abstract,jev,0.326,0.624,0.903
+fulltext,al_jev_feat,0.53,0.42,0.617
+fulltext,al_jev_seed,0.498,0.452,0.658
+fulltext,al_random,0.493,0.457,0.657
+fulltext,jev,0.438,0.512,0.703

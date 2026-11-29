@@ -1,0 +1,15 @@
+# Our own summary of the eligibility criteria in: Nelson HD, Nygren P, Chan BKS. Drug Class Review on Estrogen
+# for Treatment of Menopausal Symptoms and Prevention of Low Bone Density & Fractures. Final Report (original),
+# cover dated February 11, 2003 (released March 2003). Oregon Evidence-based Practice Center, OHSU (Drug
+# Effectiveness Review Project). Searches identified 1,005 citations; Cohen et al. (2006) Table 3 lists 718 -
+# lower than every DERP Estrogens version, so the closest (original) version is used. The criteria are the same
+# in Update 1 (November 2003), except that Update 1 also admits a new intravaginal ring approved for vasomotor
+# symptoms; that addition is not part of this summary.
+Inclusion:
+Review question: for perimenopausal and postmenopausal women, do estrogen preparations differ in efficacy for reducing menopausal symptoms and preventing low bone density and fractures, in safety with short-term (under 5 years) or long-term (5 years or more) use, or in subgroups (elderly, racial/ethnic groups, smokers, women at high risk of breast/ovarian cancer or osteoporosis, early oophorectomy or premature menopause)?
+Population: women experiencing natural or surgical menopause, recruited from any health care setting or a population-based sample; perimenopausal (irregular periods in the last 12 months) or postmenopausal (amenorrhea for more than 12 months).
+Interventions: 17-beta estradiol (oral, transdermal, vaginal cream), estradiol valerate (oral), conjugated equine estrogens (oral, vaginal cream), synthetic conjugated estrogens (oral), esterified estrogens (oral), estropipate (oral); vaginal creams only for urogenital atrophy; with or without sequential or continuous progestin/progesterone; compared with another estrogen or with placebo.
+Outcomes: hot flashes/flushes (frequency, severity, presence); sleep disturbances/night sweats, mood/depression, sexual function, urogenital atrophy, quality of life; bone density and fractures after at least 1 year; adverse effects: withdrawals (overall, due to adverse effects), bleeding, endometrial hypertrophy, nausea, breast tenderness, headache, weight change, dizziness, thrombosis, cardiovascular events, rash, cholecystitis, liver effects, breast, ovarian or endometrial cancer.
+Study designs: for symptoms, double-blind randomized controlled trials of at least 3 months; for osteoporosis prevention, double-blind or open randomized controlled trials in postmenopausal women treated for at least 1 year; good-quality systematic reviews and meta-analyses. English language only.
+Exclusion:
+Nonmenopausal women; women with major intercurrent disease; estrogen use within one month before the study. Agents or routes not listed. Treatment under 3 months for symptoms or under 1 year for bone density/fractures. Unclear estrogen content. Co-interventions that may affect outcomes (e.g. testosterone, bisphosphonates). No original data (non-systematic review, editorial, letter). Non-English reports.

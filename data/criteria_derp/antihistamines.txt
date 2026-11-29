@@ -1,0 +1,11 @@
+# Our own summary of the eligibility criteria in: Chandler C. Drug Class Review on Second Generation
+# Antihistamines. Final Report, November 2004. Oregon Evidence-based Practice Center, OHSU (Drug Effectiveness
+# Review Project). Searches identified 1,014 citations, close to the 1,037 in Cohen et al. (2006) Table 3.
+Inclusion:
+Review question: for adults with seasonal or perennial allergic rhinitis or chronic idiopathic urticaria, do second generation antihistamines differ in effectiveness, safety or adverse effects, including in patient subgroups (age, race, sex, drug-drug interactions, comorbidities/drug-disease interactions, pregnancy)?
+Population: adults with seasonal allergic rhinitis, perennial allergic rhinitis, or chronic idiopathic urticaria.
+Interventions: oral cetirizine (Zyrtec), desloratadine (Clarinex), fexofenadine (Allegra) or loratadine (Claritin, Alavert).
+Outcomes: symptom alleviation (e.g. nasal congestion, rhinorrhea, sneezing); functional capacity (physical, social and occupational functioning, quality of life); time to symptom relief (onset, duration of relief); duration of effectiveness (e.g. switch rate); safety: total withdrawals, withdrawals due to specific adverse events (e.g. CNS effects, sedation, GI effects, dry mouth, urinary retention), or frequency and severity of these adverse events.
+Study designs: for efficacy, fair-or-better quality systematic reviews and controlled trials (including crossover trials) in outpatient settings (including the emergency department); allergic rhinitis trials must last at least 2 weeks; for adverse events, controlled trials and observational studies; studies must be of fair or good quality.
+Exclusion:
+No original data (e.g. non-systematic review, editorial, letter). Studies of multiple drugs (e.g. an antihistamine combined with a nasal steroid) where the second generation antihistamine's effect cannot be separated. Non-English title and abstract. Published as an abstract only. Poor-quality trials. Trials using an off-market comparator (terfenadine or astemizole).

@@ -1,0 +1,11 @@
+# Our own summary of the eligibility criteria in: Drug Class Review on Oral Hypoglycemics. Final Report Update 2,
+# May 2005. Oregon Evidence-based Practice Center, OHSU (Drug Effectiveness Review Project). Searches identified
+# 1,456 citations, close to the 1,460 in Cohen et al. (2006) Table 3.
+Inclusion:
+Review question: for adults with type 2 diabetes, do oral hypoglycemics differ in lowering HbA1c, in clinically relevant outcomes, or in safety and adverse effects, including in patient subgroups (age, race, sex, other medications, comorbidities such as obesity, history of hypoglycemia)?
+Population: adults with type 2 diabetes.
+Interventions: sulfonylureas (chlorpropamide, glimepiride, glipizide, glyburide, tolazamide, tolbutamide; immediate or extended release) or short-acting secretagogues (repaglinide, nateglinide).
+Outcomes: HbA1c lowering; progression or occurrence of microvascular disease (nephropathy, retinopathy, neuropathy) or macrovascular disease (cardiovascular disease and death, heart attack, stroke, coronary disease, revascularization, amputation); other diabetes complications; quality of life; all-cause mortality; safety: total withdrawals, withdrawals due to specific adverse events, or frequency and severity of adverse events such as hypoglycemia, weight gain or effects on lipids.
+Study designs: for HbA1c lowering, fair-or-better quality systematic reviews or double-blind randomized controlled trials (including crossover trials) in outpatient settings; for safety, controlled clinical trials, longitudinal cohort studies and drug-drug interaction studies; studies must be of fair or good quality.
+Exclusion:
+No original data (e.g. narrative review, editorial, letter). Studies of combinations of oral hypoglycemics where the sulfonylurea's effect cannot be separated. Non-English title and abstract. Published as an abstract only.

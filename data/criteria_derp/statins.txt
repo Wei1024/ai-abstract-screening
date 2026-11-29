@@ -1,0 +1,12 @@
+# Our own summary of the eligibility criteria in: Helfand M, Carson S, Kelley C. Drug Class Review on HMG-CoA
+# Reductase Inhibitors (Statins). Final Report Update 3, September 2005. Oregon Evidence-based Practice Center,
+# OHSU (Drug Effectiveness Review Project). Searches identified 7,859 citations, close to the 7,922 in
+# Cohen et al. (2006) Table 3.
+Inclusion:
+Review question: how do statins compare in lowering LDL-c (equipotent doses, reaching NCEP goals), raising HDL-c, and reducing nonfatal myocardial infarction, angina, CHD mortality, all-cause mortality, stroke or revascularization; do efficacy or safety differ by age, sex or race; and do statins differ in safety in special populations (diabetes, HIV, organ transplant, high risk of myotoxicity or hepatotoxicity) or with other drugs (fibrates such as gemfibrozil or fenofibrate, niacin; drug-drug interactions)?
+Population: adults (over 18) targeted for primary or secondary prevention of coronary heart disease or non-coronary atherosclerotic disease, with or without hypercholesterolemia; inpatients with acute coronary syndrome or patients undergoing revascularization if the statin was continued after discharge and health outcomes were reported.
+Interventions: atorvastatin, fluvastatin, lovastatin, pravastatin, rosuvastatin, simvastatin (immediate or extended release), given at fixed doses, by single-dose titration, or titrated to an LDL-c target; compared with another statin, another active treatment or placebo.
+Outcomes: LDL-c reduction or percent reaching NCEP goals; HDL-c increase; nonfatal myocardial infarction, angina, cardiovascular or CHD death, all-cause mortality, stroke, revascularization (bypass, angioplasty, stenting); adverse effects such as liver enzyme elevation, myotoxicity and drug-drug interactions.
+Study designs: for efficacy, randomized controlled trials (head-to-head or placebo-controlled) lasting at least 4 weeks; for adverse effects, head-to-head trials, long-term placebo-controlled trials, observational cohort studies and systematic reviews; for drug interactions, also observational studies and individual case reports.
+Exclusion:
+No original data (e.g. editorial, letter). Duration shorter than 4 weeks. No English-language title or abstract. Published only as an abstract. Trials focused on children. Rare severe hypercholesterolemia (LDL-c above 250 mg/dl). Multi-intervention therapies where the statin's effect cannot be separated.

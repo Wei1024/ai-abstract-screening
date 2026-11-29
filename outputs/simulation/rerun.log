@@ -1,0 +1,57 @@
+AtypicalAntipsychotics done
+CalciumChannelBlockers done
+ADHD done
+OralHypoglycemics done
+Triptans done
+Estrogens done
+NSAIDS done
+UrinaryIncontinence done
+Antihistamines done
+ProtonPumpInhibitors done
+SkeletalMuscleRelaxants done
+Opiods done
+BetaBlockers done
+ACEInhibitors done
+Statins done
+                      wss95  screened_95  screened_100
+target   strategy                                     
+abstract al_jev_feat  0.319        0.631         0.910
+         al_jev_seed  0.328        0.622         0.899
+         al_random    0.321        0.629         0.900
+         jev          0.326        0.624         0.903
+fulltext al_jev_feat  0.530        0.420         0.617
+         al_jev_seed  0.498        0.452         0.658
+         al_random    0.493        0.457         0.657
+         jev          0.438        0.512         0.703
+strategy                          al_jev_feat  al_jev_seed  al_random    jev
+target   review                                                             
+abstract ACEInhibitors                  0.395        0.437      0.437  0.301
+         ADHD                           0.776        0.712      0.716  0.772
+         Antihistamines                 0.334        0.285      0.289  0.221
+         AtypicalAntipsychotics         0.138        0.161      0.166  0.138
+         BetaBlockers                   0.346        0.358      0.354  0.191
+         CalciumChannelBlockers         0.228        0.215      0.200  0.198
+         Estrogens                      0.461        0.426      0.423  0.442
+         NSAIDS                         0.367        0.372      0.366  0.500
+         Opiods                         0.041        0.287      0.251  0.568
+         OralHypoglycemics              0.084        0.132      0.111  0.194
+         ProtonPumpInhibitors           0.222        0.215      0.201  0.034
+         SkeletalMuscleRelaxants        0.371        0.445      0.370  0.492
+         Statins                        0.368        0.314      0.309  0.356
+         Triptans                       0.369        0.288      0.316  0.214
+         UrinaryIncontinence            0.293        0.280      0.311  0.265
+fulltext ACEInhibitors                  0.807        0.823      0.852  0.332
+         ADHD                           0.822        0.731      0.731  0.829
+         Antihistamines                 0.340        0.340      0.315  0.221
+         AtypicalAntipsychotics         0.534        0.437      0.392  0.487
+         BetaBlockers                   0.554        0.529      0.494  0.591
+         CalciumChannelBlockers         0.607        0.564      0.515  0.320
+         Estrogens                      0.461        0.426      0.423  0.442
+         NSAIDS                         0.668        0.578      0.618  0.675
+         Opiods                         0.884        0.767      0.768  0.794
+         OralHypoglycemics              0.084        0.132      0.111  0.194
+         ProtonPumpInhibitors           0.402        0.472      0.497  0.350
+         SkeletalMuscleRelaxants        0.100        0.017      0.015 -0.025
+         Statins                        0.598        0.647      0.650  0.574
+         Triptans                       0.536        0.497      0.500  0.527
+         UrinaryIncontinence            0.556        0.504      0.515  0.265

@@ -1,0 +1,12 @@
+# Our own summary of the eligibility criteria in: Helfand M, Peterson K. Drug Class Review on Cyclo-oxygenase (COX)-2
+# Inhibitors and Non-steroidal Anti-inflammatory Drugs (NSAIDs). Final Report Update 2, May 2004. Oregon Evidence-based
+# Practice Center, OHSU (Drug Effectiveness Review Project). 749 titles and abstracts identified through searches,
+# close to the 766 in Cohen et al. (2006) Table 3.
+Inclusion:
+Review question: do COX-2 inhibitors (coxibs) differ from each other in head-to-head comparisons; do coxibs differ from other NSAIDs in effectiveness; are there clinically important differences in safety or adverse effects between coxibs, other NSAIDs, and a nonselective NSAID combined with antiulcer medication (e.g. misoprostol); and are there patient subgroups (demographics, other medications such as warfarin or aspirin, comorbidities) for which one drug is more effective or better tolerated?
+Population: patients with chronic pain from osteoarthritis, rheumatoid arthritis, ankylosing spondylitis, soft-tissue pain or back pain.
+Interventions: coxibs (celecoxib, rofecoxib, valdecoxib) and other NSAIDs, including the relatively COX-2 selective meloxicam and nabumetone and nonselective NSAIDs (e.g. naproxen, diclofenac, ibuprofen), alone or with antiulcer co-therapy, compared with another coxib or NSAID or another active control.
+Outcomes: pain, functional status (e.g. VAS, WOMAC, patient/investigator global assessment, ACR 20/50/70), withdrawals due to lack of efficacy; serious GI events (bleeding, symptomatic ulcer, perforation, death); serious cardiovascular events (myocardial infarction, angina, stroke, TIA, cardiovascular death); tolerability: withdrawals due to adverse events, serious and overall adverse events, GI adverse events, renal/cardiovascular effects (creatinine rise, edema, hypertension, heart failure), abnormal laboratory tests such as elevated liver enzymes.
+Study designs: randomized controlled trials lasting at least 4 weeks with an active control group; systematic reviews and meta-analyses.
+Exclusion:
+Trials in healthy volunteers. Trials with only a placebo control. Trials shorter than 4 weeks. Observational studies of adverse events (judged to add nothing over the trials). Other indications: dysmenorrhea, acute (dental or surgical) pain, prevention of colorectal polyps. Endoscopic (asymptomatic) ulcer as the only outcome. Case reports. Non-English publications. Wrong publication type (no original data).
